@@ -26,7 +26,7 @@ Esta no es una percepción aislada: automatizar las consultas repetitivas es pre
 | **[COMPLETAR]** | **[COMPLETAR]** | Desarrollador(a) Backend |
 | **[COMPLETAR]** | **[COMPLETAR]** | Desarrollador(a) Frontend / Integraciones |
 | **Alejandro Florez Cadavid** | **aflorezc@eafit.edu.co** | Diseño UX/UI |
-| **[COMPLETAR]** | **[COMPLETAR]** | QA / Documentación |
+| **Samuel Sierra Giraldo** | **ssierrag4@eafit.edu.co** | QA / Documentación |
  
 *(Ajustar filas al número real de integrantes del equipo; un mismo integrante puede tener más de un rol.)*
  
