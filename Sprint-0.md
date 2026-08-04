@@ -320,9 +320,9 @@ Se recomienda construir el prototipo interactivo en Figma (o una herramienta equ
 - Documentar si el diseño fue aceptado por el cliente/usuario o si requiere ajustes antes de pasar a desarrollo.
 > **[COMPLETAR CON EL EQUIPO]** Adjuntar el link del prototipo de Figma y las evidencias de la sesión de pruebas (grabación o capturas) en la Wiki.
 <img width="855" height="447" alt="image" src="https://github.com/user-attachments/assets/43a09c68-a65e-4d4e-a4d7-d773c4612675" />
-<img width="1919" height="613" alt="Captura de pantalla 2026-08-04 170544" src="https://github.com/user-attachments/assets/f78e9557-4800-4827-a6cf-aafe7c0749a0" />
-<img width="1919" height="615" alt="Captura de pantalla 2026-08-04 170531" src="https://github.com/user-attachments/assets/e197b350-560f-4e29-89d2-a1174f67b682" />
-<img width="1919" height="617" alt="Captura de pantalla 2026-08-04 170537" src="https://github.com/user-attachments/assets/95783221-8307-4d27-ab1e-65a03754284b" />
+<img width="1919" height="513" alt="Captura de pantalla 2026-08-04 170544" src="https://github.com/user-attachments/assets/f78e9557-4800-4827-a6cf-aafe7c0749a0" />
+<img width="1919" height="515" alt="Captura de pantalla 2026-08-04 170531" src="https://github.com/user-attachments/assets/e197b350-560f-4e29-89d2-a1174f67b682" />
+<img width="1919" height="517" alt="Captura de pantalla 2026-08-04 170537" src="https://github.com/user-attachments/assets/95783221-8307-4d27-ab1e-65a03754284b" />
 
 ---
  
