@@ -22,7 +22,7 @@ Esta no es una percepción aislada: automatizar las consultas repetitivas es pre
 | Nombre completo | Correo institucional | Rol en el proyecto |
 |---|---|---|
 | **Christian** | **[COMPLETAR]** | Product Owner / enlace con TRAINING |
-| **David Rodriguez* | **drodrige10@eafit.edu.co** | Scrum Master |
+| **David Rodriguez** | **drodrige10@eafit.edu.co** | Scrum Master |
 | **[COMPLETAR]** | **[COMPLETAR]** | Desarrollador(a) Backend |
 | **[COMPLETAR]** | **[COMPLETAR]** | Desarrollador(a) Frontend / Integraciones |
 | **Alejandro Florez Cadavid** | **aflorezc@eafit.edu.co** | Diseño UX/UI |
