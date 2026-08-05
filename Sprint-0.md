@@ -318,6 +318,7 @@ Se recomienda construir el prototipo interactivo en Figma (o una herramienta equ
 - Definir 3–5 casos de prueba con usuarios reales (o representativos) de TRAINING, por ejemplo: "un aspirante busca el precio de un curso", "un estudiante pide su certificado", "un usuario pide hablar con un asesor".
 - Registrar si el usuario logró completar la tarea sin ayuda, cuántos intentos necesitó, y su nivel de satisfacción (escala simple 1–5).
 - Documentar si el diseño fue aceptado por el cliente/usuario o si requiere ajustes antes de pasar a desarrollo.
+<img width="1600" height="709" alt="WhatsApp Image 2026-07-23 at 3 35 49 PM" src="https://github.com/user-attachments/assets/d534f9ab-68ab-42ab-887b-3ff820cad5fb" />
 <img width="855" height="447" alt="image" src="https://github.com/user-attachments/assets/43a09c68-a65e-4d4e-a4d7-d773c4612675" />
 <img width="1919" height="515" alt="Captura de pantalla 2026-08-04 170531" src="https://github.com/user-attachments/assets/e197b350-560f-4e29-89d2-a1174f67b682" />
 <img width="1919" height="517" alt="Captura de pantalla 2026-08-04 170537" src="https://github.com/user-attachments/assets/95783221-8307-4d27-ab1e-65a03754284b" />
