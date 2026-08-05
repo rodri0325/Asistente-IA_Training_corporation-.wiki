@@ -164,41 +164,7 @@ Se recomienda construirlo en Miro o Canva con esta estructura (columnas = activi
  
 > **[COMPLETAR CON EL EQUIPO]** Construir el tablero visual en Miro/Canva con post-its por cada historia de usuario (ver backlog abajo) y pegar el link en la Wiki, como pide el documento maestro.
  
-### 3.2 Backlog del producto (épicas e historias de usuario)
- 
-**Épica 1 — Atención conversacional básica (FAQ)**
-1. Como aspirante, quiero preguntarle al bot por los precios de un curso para decidir si me interesa.
-2. Como aspirante, quiero preguntar las fechas de inicio de un curso para planificar mi inscripción.
-3. Como aspirante, quiero consultar los requisitos de ingreso de un programa antes de aplicar.
-4. Como aspirante, quiero preguntar por modalidades (presencial/virtual) disponibles.
-5. Como estudiante activo, quiero consultar mi horario de clases por WhatsApp.
-6. Como estudiante activo, quiero preguntar cómo descargar mi certificado.
-7. Como usuario, quiero que el bot entienda preguntas escritas de forma informal o con errores de tipeo.
-8. Como usuario, quiero recibir una respuesta cuando escribo fuera del horario de atención humana.
 
-**Épica 2 — Canal WhatsApp y sitio web**
-9. Como aspirante, quiero escribirle al asistente desde WhatsApp sin instalar nada adicional.
-10. Como visitante del sitio web, quiero abrir un chat flotante para hacer mis preguntas.
-11. Como usuario, quiero continuar la misma conversación si cambio de WhatsApp al sitio web (o viceversa), sin repetir todo.
- 
-**Épica 3 — Calificación de leads y escalamiento a asesor**
-12. Como sistema, quiero identificar cuándo un aspirante muestra alta intención de compra para notificar al asesor comercial.
-13. Como aspirante, quiero pedir hablar con un asesor humano en cualquier momento de la conversación.
-14. Como asesor comercial, quiero recibir el historial completo de la conversación al asumir un caso escalado.
-15. Como asesor académico, quiero recibir los casos de estudiantes activos que requieren gestión manual (cambios de grupo, homologaciones, etc.).
-16. Como sistema, quiero registrar cada lead calificado directamente en el CRM comercial.
- 
-**Épica 4 — Administración de la base de conocimiento**
-17. Como administrador, quiero actualizar el catálogo de cursos y precios sin ayuda de un desarrollador.
-18. Como administrador, quiero actualizar las políticas (becas, financiación, cancelaciones) que el bot usa para responder.
-19. Como administrador, quiero ver un reporte de las preguntas que el bot no pudo responder, para mejorar la base de conocimiento.
- 
-**Épica 5 — Métricas y calidad**
-20. Como Product Owner, quiero ver cuántas conversaciones se resolvieron automáticamente vs. las que se escalaron.
-21. Como Product Owner, quiero medir el tiempo promedio de primera respuesta del asistente.
-22. Como administrador, quiero calificar la calidad de un conjunto de respuestas para detectar errores del asistente.
- 
-> Backlog completo (con esfuerzo, prioridad y estado) debe diligenciarse en la herramienta de gestión de proyectos (Jira, Azure DevOps, Trello, etc.), agregando el link correspondiente en la Wiki, tal como pide el documento maestro.
  
 ### 3.3 Sprint 1 Planning (ejemplo de detalle esperado por historia)
  
