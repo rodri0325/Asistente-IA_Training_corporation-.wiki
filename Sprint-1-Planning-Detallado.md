@@ -1,7 +1,7 @@
 # Sprint 1 Planning — Detalle completo
 ## Asistente IA Comercial y Académico — TRAINING Corporation
 
-> Historias tomadas del backlog (Épica 1: Atención conversacional básica, Épica 2: Canal WhatsApp y sitio web). Estimación en puntos de historia (escala Fibonacci: 1-2-3-5-8-13); ajustar según la métrica que use el equipo. Los campos **[COMPLETAR]** requieren la asignación real del equipo.
+> Historias tomadas del backlog (Épica 1: Atención conversacional básica, Épica 2: Canal WhatsApp y sitio web). Estimación en puntos de historia (escala Fibonacci: 1-2-3-5-8-13); ajustar según la métrica que use el equipo. 
 
 ---
 
@@ -15,7 +15,7 @@
   - Dado "¿cuánto cuesta el curso de X?", el bot responde con el precio vigente en ≤ 5 segundos.
   - Si el curso no existe, el bot lo indica y ofrece escalar a un asesor.
 - **Estimación:** 5 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -28,7 +28,7 @@
   - Dado "¿cuándo empieza el curso de X?", el bot responde con la(s) próxima(s) fecha(s) disponible(s).
   - Si hay más de una cohorte abierta, el bot las lista y pregunta cuál interesa.
 - **Estimación:** 3 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -41,7 +41,7 @@
   - Dado "¿qué necesito para entrar al curso de X?", el bot lista los requisitos oficiales.
   - Si el requisito depende de una evaluación individual, el bot ofrece escalar a un asesor.
 - **Estimación:** 3 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -52,7 +52,7 @@
 - **Criterios de aceptación:**
   - Dado "¿el curso de X es virtual o presencial?", el bot responde con la(s) modalidad(es) reales.
 - **Estimación:** 2 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -65,7 +65,7 @@
   - Un estudiante identificado recibe su horario vigente al preguntar por él.
   - Si el estudiante no puede identificarse, el bot lo escala a un asesor académico.
 - **Estimación:** 8 puntos *(mayor esfuerzo por la integración/validación de identidad)*.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -76,7 +76,7 @@
 - **Criterios de aceptación:**
   - Dado "¿cómo descargo mi certificado?", el bot explica el paso a paso oficial o el enlace correspondiente.
 - **Estimación:** 2 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -88,7 +88,7 @@
 - **Criterios de aceptación:**
   - El bot identifica correctamente la intención en ≥ 90% de las variantes de prueba definidas por el equipo.
 - **Estimación:** 5 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -100,7 +100,7 @@
   - Fuera de horario, el bot sigue resolviendo preguntas frecuentes con normalidad.
   - Si el usuario pide un asesor humano fuera de horario, el bot informa el horario de atención y deja el caso en cola para el siguiente turno hábil.
 - **Estimación:** 3 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -112,7 +112,7 @@
 - **Criterios de aceptación:**
   - Un usuario puede escribir al número de WhatsApp de TRAINING y recibir respuesta del bot en menos de 5 segundos.
 - **Estimación:** 8 puntos *(incluye configuración de infraestructura externa).*
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -124,7 +124,7 @@
 - **Criterios de aceptación:**
   - El widget aparece en el sitio y permite enviar/recibir mensajes con el bot sin recargar la página.
 - **Estimación:** 5 puntos.
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -136,7 +136,7 @@
 - **Criterios de aceptación:**
   - Un usuario que se identifica igual en ambos canales (mismo teléfono/correo) puede continuar su conversación sin repetir la información ya dada.
 - **Estimación:** 8 puntos *(mayor complejidad de modelado de datos).*
-- **Responsable:** **[COMPLETAR]**
+- **Responsable:** 
 
 ---
 
@@ -157,4 +157,4 @@
 | 11 | 8 |
 | **Total** | **52** |
 
-> **[COMPLETAR CON EL EQUIPO]** Comparar el total (52 puntos) contra la velocidad/capacidad real del equipo. Si supera la capacidad disponible para Sprint 1, priorizar primero las historias 1, 2, 3, 9 y 10 (dan un MVP navegable de FAQ + canal web), y mover el resto (5, 7, 8, 11) a Sprint 2.
+>  Comparar el total (52 puntos) contra la velocidad/capacidad real del equipo. Si supera la capacidad disponible para Sprint 1, priorizar primero las historias 1, 2, 3, 9 y 10 (dan un MVP navegable de FAQ + canal web), y mover el resto (5, 7, 8, 11) a Sprint 2.
