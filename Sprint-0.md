@@ -27,8 +27,12 @@ Esta no es una percepción aislada: automatizar las consultas repetitivas es pre
 | **Alejandro Florez Cadavid** | **aflorezc@eafit.edu.co** | Diseño UX/UI |
 | **Samuel Sierra Giraldo** | **ssierrag4@eafit.edu.co** | QA / Documentación |
  
-### Evidencias de Reuniones
+### Evidencias de Reuniones:
+Reunion con Po para determinar detalles importantes que integran el proyecto al igual que informacion de ayuda para el sprint 0 fecha:27/07/26
+integrantes: 4/5
 <img width="1600" height="709" alt="WhatsApp Image 2026-07-23 at 3 35 49 PM" src="https://github.com/user-attachments/assets/d534f9ab-68ab-42ab-887b-3ff820cad5fb" />
+Ceremonia al interior del equipo que determina detalles finales y recopilacion de la informacion para la entrega del sprint 0 fecha: 05/08/26
+integrantes:4/5
 <img width="855" height="447" alt="image" src="https://github.com/user-attachments/assets/43a09c68-a65e-4d4e-a4d7-d773c4612675" />
  
 ### 1.3 Público objetivo y contexto
