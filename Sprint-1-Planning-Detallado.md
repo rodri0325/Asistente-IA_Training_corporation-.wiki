@@ -5,7 +5,8 @@
 
 ---
 
-### Historia 1 — Como aspirante, quiero preguntarle al bot por los precios de un curso para decidir si me interesa.
+### Historia 1 — Consultar precios de cursos
+Como aspirante, quiero preguntarle al bot por los precios de un curso para decidir si me interesa.
 - **Tareas:**
   - Definir estructura de datos del catálogo de cursos y precios.
   - Configurar la intención "consultar precio" en el motor de NLU/LLM.
