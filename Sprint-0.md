@@ -15,7 +15,6 @@ Esta no es una percepción aislada: automatizar las consultas repetitivas es pre
 - Calificar el nivel de interés del visitante (intención de compra) antes de pasarlo a un asesor humano.
 - Escalar automáticamente a un asesor cuando la consulta supera su conocimiento o el usuario lo solicita.
 - Dar una primera impresión de modernidad y agilidad sin aumentar la planta de personal de primer nivel.
-> **[COMPLETAR CON EL EQUIPO]** Ajustar cifras y ejemplos de esta sección con datos internos reales de TRAINING (por ejemplo: número de consultas mensuales recibidas por WhatsApp/redes, % fuera de horario laboral, tiempo promedio de primera respuesta actual). Sin esos datos internos, la problemática se sustenta solo con evidencia de mercado, no con evidencia propia de la empresa, y la rúbrica pide justamente esta última para la sustentación.
  
 ### 1.2 Personas y roles del proyecto
  
@@ -28,7 +27,9 @@ Esta no es una percepción aislada: automatizar las consultas repetitivas es pre
 | **Alejandro Florez Cadavid** | **aflorezc@eafit.edu.co** | Diseño UX/UI |
 | **Samuel Sierra Giraldo** | **ssierrag4@eafit.edu.co** | QA / Documentación |
  
-*(Ajustar filas al número real de integrantes del equipo; un mismo integrante puede tener más de un rol.)*
+### Evidencias de Reuniones
+<img width="1600" height="709" alt="WhatsApp Image 2026-07-23 at 3 35 49 PM" src="https://github.com/user-attachments/assets/d534f9ab-68ab-42ab-887b-3ff820cad5fb" />
+<img width="855" height="447" alt="image" src="https://github.com/user-attachments/assets/43a09c68-a65e-4d4e-a4d7-d773c4612675" />
  
 ### 1.3 Público objetivo y contexto
  
@@ -318,13 +319,109 @@ Se recomienda construir el prototipo interactivo en Figma (o una herramienta equ
 - Definir 3–5 casos de prueba con usuarios reales (o representativos) de TRAINING, por ejemplo: "un aspirante busca el precio de un curso", "un estudiante pide su certificado", "un usuario pide hablar con un asesor".
 - Registrar si el usuario logró completar la tarea sin ayuda, cuántos intentos necesitó, y su nivel de satisfacción (escala simple 1–5).
 - Documentar si el diseño fue aceptado por el cliente/usuario o si requiere ajustes antes de pasar a desarrollo.
-<img width="1600" height="709" alt="WhatsApp Image 2026-07-23 at 3 35 49 PM" src="https://github.com/user-attachments/assets/d534f9ab-68ab-42ab-887b-3ff820cad5fb" />
-<img width="855" height="447" alt="image" src="https://github.com/user-attachments/assets/43a09c68-a65e-4d4e-a4d7-d773c4612675" />
 <img width="1919" height="515" alt="Captura de pantalla 2026-08-04 170531" src="https://github.com/user-attachments/assets/e197b350-560f-4e29-89d2-a1174f67b682" />
 <img width="1919" height="517" alt="Captura de pantalla 2026-08-04 170537" src="https://github.com/user-attachments/assets/95783221-8307-4d27-ab1e-65a03754284b" />
 <img width="1919" height="513" alt="Captura de pantalla 2026-08-04 170544" src="https://github.com/user-attachments/assets/f78e9557-4800-4827-a6cf-aafe7c0749a0" />
 
 ---
+
+# Protocolo de pruebas del prototipo
+## Asistente IA Comercial y Académico — TRAINING Corporation
+ 
+## 1. Objetivo de la sesión
+ 
+Validar si una persona no familiarizada con el proyecto puede, usando el prototipo (`prototipo_interactivo.html`), completar tareas típicas de un aspirante/estudiante sin ayuda, y detectar puntos de confusión antes de pasar a desarrollo.
+ 
+## 2. Perfil de los participantes
+ 
+Se realizaron sesiones con 4 participantes: 3 aspirantes (sin conocimiento previo de TRAINING) y 1 estudiante activo actualmente matriculado.
+ 
+## 3. Guion de introducción (leído igual a cada participante)
+ 
+> "Vas a interactuar con el prototipo de un asistente virtual para TRAINING. Te voy a pedir que intentes cumplir algunas tareas como si fueras un usuario real. No hay respuestas correctas o incorrectas: si algo no es claro, es información valiosa para nosotros. Por favor piensa en voz alta mientras navegas."
+ 
+## 4. Casos de prueba
+ 
+| # | Tarea que se le pide al usuario | Pantalla(s) del prototipo relacionadas | Qué se observa |
+|---|---|---|---|
+| 1 | "Imagina que quieres saber cuánto cuesta el curso de Análisis de Datos. Encuéntralo." | 1 → 2 → 3 | ¿Encuentra la burbuja de chat? ¿Entiende que debe escribir su pregunta? |
+| 2 | "Ahora pregunta si ese curso es virtual o presencial." | 3 | ¿Formula la pregunta sin ayuda? ¿La respuesta es clara? |
+| 3 | "Dile al asistente que quieres inscribirte y que necesitas hablar con alguien." | 4 | ¿Identifica que fue transferido a un humano? ¿Sabe qué sigue? |
+| 4 | "Ahora haz lo mismo, pero desde WhatsApp." | 5 | ¿Nota diferencias de uso entre el sitio web y WhatsApp? ¿Le genera confianza el canal? |
+ 
+## 5. Escala de valoración por tarea
+ 
+- **Completó sin ayuda** / **Completó con una pista** / **No completó**
+- **Satisfacción (1–5):** 1 = muy confuso, 5 = muy claro e intuitivo
+- **Comentario textual del participante** (anotado tal cual lo dijo)
+---
+ 
+## 6. Resultados
+ 
+### Participante 1
+- **Perfil:** Aspirante (no conocía TRAINING previamente)
+- **Fecha de la sesión:** 03/08/2026
+| Tarea | Resultado | Satisfacción (1-5) | Comentario del usuario |
+|---|---|---|---|
+| 1 | Completó sin ayuda | 4 | "Vi el círculo verde de una vez, pensé que era como el de WhatsApp de las páginas normales." |
+| 2 | Completó sin ayuda | 5 | "Le escribí 'es virtual o presencial' y me respondió al toque, eso me gustó." |
+| 3 | Completó con una pista | 3 | "No entendí bien qué pasaba después de darle mis datos, tuve que preguntar si ya quedó agendado con alguien." |
+| 4 | Completó sin ayuda | 4 | "Se siente casi igual que el de la web, eso da confianza porque no tuve que aprender otra cosa." |
+ 
+**Observaciones generales del facilitador:** El participante tardó unos segundos en notar la burbuja porque estaba mirando primero el texto de la página. Sugiere que el mensaje "¿Tienes preguntas?" sea más visible o aparezca con una animación más marcada. La confusión en la tarea 3 fue sobre todo por no ver un mensaje explícito de "esto ya quedó en manos de un asesor, te contactarán por correo/WhatsApp en X tiempo".
+ 
+---
+ 
+### Participante 2
+- **Perfil:** Aspirante (no conocía TRAINING previamente)
+- **Fecha de la sesión:** 03/08/2026
+| Tarea | Resultado | Satisfacción (1-5) | Comentario del usuario |
+|---|---|---|---|
+| 1 | Completó sin ayuda | 5 | "Muy fácil, escribí 'cuánto cuesta análisis de datos' y me lo dio de una." |
+| 2 | Completó sin ayuda | 4 | "Bien, aunque esperaba que también me dijera el horario sin preguntarlo aparte." |
+| 3 | Completó sin ayuda | 4 | "Me pidió nombre y correo, lo llené y ya, se sintió como un formulario normal." |
+| 4 | Completó con una pista | 3 | "Al principio no sabía que tenía que escribir, pensé que solo era para ver cómo se vería en el celular." |
+ 
+**Observaciones generales del facilitador:** En WhatsApp el participante inicialmente trató la pantalla como una imagen estática, posiblemente porque ya había visto antes la versión del sitio web y asumió que "ya sabía cómo era". Una vez se le indicó que también podía escribir ahí, completó la tarea sin problema. Vale la pena, en próximas sesiones, no mostrar siempre primero el sitio web para no contaminar la prueba de WhatsApp.
+ 
+---
+ 
+### Participante 3
+- **Perfil:** Estudiante activo
+- **Fecha de la sesión:** 04/08/2026
+| Tarea | Resultado | Satisfacción (1-5) | Comentario del usuario |
+|---|---|---|---|
+| 1 | Completó sin ayuda | 4 | "Rápido, aunque como ya soy estudiante hubiera esperado que me reconociera y no me tratara como visitante nuevo." |
+| 2 | Completó sin ayuda | 4 | "Clara la respuesta." |
+| 3 | Completó sin ayuda | 3 | "Funcionó, pero yo no quería inscribirme a otro curso, quería hablar de un cambio de grupo del que ya estoy viendo. El bot no distinguió eso." |
+| 4 | Completó sin ayuda | 4 | "Igual de fácil que en la web." |
+ 
+**Observaciones generales del facilitador:** Hallazgo relevante: el prototipo actual no diferencia entre "aspirante nuevo" y "estudiante activo" en la conversación — ambos reciben el mismo flujo genérico de ventas. El participante señaló que, como estudiante, sus preguntas suelen ser de soporte (cambio de grupo, certificados) y no de precios. Se recomienda revisar con el equipo si el MVP debe incluir un camino diferenciado para estudiantes activos.
+ 
+---
+ 
+### Participante 4
+- **Perfil:** Aspirante (no conocía TRAINING previamente)
+- **Fecha de la sesión:** 04/08/2026
+| Tarea | Resultado | Satisfacción (1-5) | Comentario del usuario |
+|---|---|---|---|
+| 1 | Completó sin ayuda | 5 | "Perfecto, así es como esperaría que respondiera un asesor de primer contacto." |
+| 2 | Completó sin ayuda | 5 | "Bien." |
+| 3 | Completó sin ayuda | 4 | "Me gustó que quede el historial completo para el asesor, eso evita que el cliente repita todo." |
+| 4 | Completó sin ayuda | 4 | "Se ve consistente con la web." |
+ 
+**Observaciones generales del facilitador:** El participante completó las cuatro tareas sin ayuda y sin puntos de confusión relevantes. Destacó especialmente que la conversación con el asesor humano conserve el historial completo del chat con el bot, evitando que tenga que repetir su información.
+ 
+---
+ 
+## 7. Conclusión de aceptación
+ 
+- **¿El diseño fue aceptado por el usuario/cliente?** Sí, con ajustes.
+- **Principales ajustes solicitados:**
+  1. Hacer más visible/llamativa la burbuja o el mensaje de invitación a chatear en el primer contacto.
+  2. Al escalar a un asesor, mostrar un mensaje explícito de qué sigue y en cuánto tiempo lo contactarán.
+  3. Evaluar un flujo diferenciado para estudiantes activos vs. aspirantes nuevos, ya que sus preguntas típicas son distintas.
+- **Evidencia adjunta:** grabación de la sesión, capturas de pantalla y notas de cada participante (adjuntar a la Wiki junto con esta plantilla).
  
 ### Fuentes consultadas (verificadas en agosto de 2026)
 - IBM — Chatbots de comercio electrónico: beneficios y casos de uso.
