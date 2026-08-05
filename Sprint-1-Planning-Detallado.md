@@ -20,7 +20,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 2 — Como aspirante, quiero preguntar las fechas de inicio de un curso para planificar mi inscripción.
+### Historia 2 — Consultar fechas de inicio de cursos
+Como aspirante, quiero preguntar las fechas de inicio de un curso para planificar mi inscripción.
 - **Tareas:**
   - Agregar el campo "fecha de inicio" (y próximas cohortes) al catálogo.
   - Configurar la intención "consultar fecha/cohorte".
@@ -33,7 +34,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 3 — Como aspirante, quiero consultar los requisitos de ingreso de un programa antes de aplicar.
+### Historia 3 — : Consultar requisitos de ingreso
+Como aspirante, quiero consultar los requisitos de ingreso de un programa antes de aplicar.
 - **Tareas:**
   - Cargar los requisitos de ingreso por curso/programa en la base de conocimiento.
   - Configurar la intención "consultar requisitos".
@@ -46,7 +48,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 4 — Como aspirante, quiero preguntar por modalidades (presencial/virtual) disponibles.
+### Historia 4 —Consultar modalidades disponibles
+ Como aspirante, quiero preguntar por modalidades (presencial/virtual) disponibles.
 - **Tareas:**
   - Etiquetar cada curso con su(s) modalidad(es) disponibles en el catálogo.
   - Configurar la intención "consultar modalidad".
@@ -57,7 +60,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 5 — Como estudiante activo, quiero consultar mi horario de clases por WhatsApp.
+### Historia 5 —  Consultar horario de clases vía WhatsApp
+Como estudiante activo, quiero consultar mi horario de clases por WhatsApp.
 - **Tareas:**
   - Definir cómo el bot identifica que quien escribe es un estudiante activo (validación por número/documento, según lo acuerde el cliente).
   - Conectar (o simular en el MVP) la consulta de horario contra el sistema académico/LMS.
@@ -70,7 +74,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 6 — Como estudiante activo, quiero preguntar cómo descargar mi certificado.
+### Historia 6 —  Solicitar instrucciones para descargar certificado
+Como estudiante activo, quiero preguntar cómo descargar mi certificado.
 - **Tareas:**
   - Documentar el proceso oficial de descarga de certificados como contenido de la base de conocimiento.
   - Configurar la intención "solicitar certificado".
@@ -81,7 +86,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 7 — Como usuario, quiero que el bot entienda preguntas escritas de forma informal o con errores de tipeo.
+### Historia 7 — Comprender preguntas informales o con errores de tipeo
+Como usuario, quiero que el bot entienda preguntas escritas de forma informal o con errores de tipeo.
 - **Tareas:**
   - Definir y probar un conjunto de variaciones/coloquialismos por cada intención clave (precio, fecha, requisitos, etc.).
   - Ajustar el prompt/instrucciones del motor de NLU/LLM para tolerar errores ortográficos y jerga.
@@ -93,7 +99,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 8 — Como usuario, quiero recibir una respuesta cuando escribo fuera del horario de atención humana.
+### Historia 8 — Recibir respuestas automáticas fuera de horario laboral
+Como usuario, quiero recibir una respuesta cuando escribo fuera del horario de atención humana.
 - **Tareas:**
   - Definir el mensaje y comportamiento fuera de horario (el bot sigue respondiendo FAQ; solo el escalamiento a humano queda en cola).
   - Configurar la lógica de horario de atención en el orquestador.
@@ -105,7 +112,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 9 — Como aspirante, quiero escribirle al asistente desde WhatsApp sin instalar nada adicional.
+### Historia 9 —  Interactuar con el asistente desde WhatsApp
+Como aspirante, quiero escribirle al asistente desde WhatsApp sin instalar nada adicional.
 - **Tareas:**
   - Configurar el número de WhatsApp Business y el proveedor (BSP, ej. Twilio) para el proyecto.
   - Conectar el webhook de WhatsApp con el backend/orquestador.
@@ -117,7 +125,9 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 10 — Como visitante del sitio web, quiero abrir un chat flotante para hacer mis preguntas.
+### Historia 10 —  Abrir chat flotante desde el sitio web
+Abrir chat flotante desde el sitio web
+Como visitante del sitio web, quiero abrir un chat flotante para hacer mis preguntas.
 - **Tareas:**
   - Desarrollar el widget de chat embebible (botón flotante + ventana de conversación).
   - Integrar el widget con el backend/orquestador.
@@ -129,7 +139,8 @@ Como aspirante, quiero preguntarle al bot por los precios de un curso para decid
 
 ---
 
-### Historia 11 — Como usuario, quiero continuar la misma conversación si cambio de WhatsApp al sitio web (o viceversa), sin repetir todo.
+### Historia 11 — Continuar conversación entre WhatsApp y web sin perder contexto
+Como usuario, quiero continuar la misma conversación si cambio de WhatsApp al sitio web (o viceversa), sin repetir todo.
 - **Tareas:**
   - Definir un identificador único de conversación/usuario que persista entre canales (ej. número de teléfono o correo como llave).
   - Diseñar el modelo de datos para asociar mensajes de distintos canales a una misma conversación.
