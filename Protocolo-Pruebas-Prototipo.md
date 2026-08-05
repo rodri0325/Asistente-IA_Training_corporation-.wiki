@@ -1,9 +1,6 @@
 # Sprint 1 Planning — Detalle completo
 ## Asistente IA Comercial y Académico — TRAINING Corporation
 
-> Historias tomadas del backlog (Épica 1: Atención conversacional básica, Épica 2: Canal WhatsApp y sitio web). Estimación en puntos de historia (escala Fibonacci: 1-2-3-5-8-13); ajustar según la métrica que use el equipo. Los campos **[COMPLETAR]** requieren la asignación real del equipo.
-
----
 
 ### Historia 1 — Como aspirante, quiero preguntarle al bot por los precios de un curso para decidir si me interesa.
 - **Tareas:**
