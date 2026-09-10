@@ -774,3 +774,166 @@ HU1, HU2, HU3, HU4 y HU10 permanecen **En validación**. La siguiente etapa cons
 - Rama Sprint 1: `https://github.com/rodri0325/Asistente-IA_Training_corporation-/tree/sprint-1-mvp`
 - Documentación técnica: `https://github.com/rodri0325/Asistente-IA_Training_corporation-/blob/sprint-1-mvp/docs/sprint-1.md`
 - Wiki del proyecto: `https://github.com/rodri0325/Asistente-IA_Training_corporation-/wiki`
+
+---
+
+<a id="complementos-sprint-1"></a>
+
+# 23. Complementos del caso de negocio, calidad y evidencias
+
+Este agregado reúne la información complementaria en la página original del Sprint 1. Las secciones anteriores y sus evidencias se conservan. Las descripciones de funcionalidades futuras, las hipótesis comerciales y los casos diseñados por el equipo se distinguen de la implementación y la aceptación verificadas.
+
+**Proyecto:** Asistente IA Comercial y Académico — TRAINING Corporation S.A.S.
+**Asignatura:** Proyecto Integrador 2.
+**Rama de trabajo:** `sprint-1-mvp`.
+
+## 23.1. Ampliación del caso de negocio
+
+### Problema y solución propuesta
+
+El problema planteado es el tiempo dedicado por el equipo comercial y académico a consultas repetitivas sobre precios, fechas, requisitos, contenidos y modalidades, y su efecto sobre la atención de prospectos con interés en inscribirse. El porcentaje de **30%–40% de la jornada** mencionado en el material del equipo es una hipótesis que requiere medición y fuente; no constituye un resultado comprobado.
+
+La visión completa contempla un asistente web y WhatsApp con atención continua, calificación de interés, transferencia a un asesor con historial y conexión a SharePoint como fuente de conocimiento. **El Sprint 1 comprende únicamente HU1, HU2, HU3, HU4 y HU10: canal web, 18 puntos.** WhatsApp, continuidad entre canales, CRM, administración del catálogo y transferencia efectiva permanecen en el backlog. Ofrecer consultar con un asesor en una respuesta no equivale a transferir ni registrar un caso.
+
+La cobertura empresarial, la certificación ISO 9001, el propósito hacia 2030, los valores (Respeto, Responsabilidad, Unidad y Honestidad), los principios y las referencias a clientes ya se encuentran en la sección 16. Deben conservar su vínculo con las fuentes allí indicadas y validarse con el cliente antes de presentarlos como datos corporativos ratificados.
+
+### Segmentación y perfil propuestos
+
+La segmentación siguiente amplía los segmentos B2B y B2G de la sección 16.3. Es una propuesta para revisión comercial, no un estudio de mercado concluido.
+
+| Segmento | Tipo de cliente | Necesidad propuesta | Canal y alcance |
+| --- | --- | --- | --- |
+| Grandes empresas industriales y energéticas | B2B; referencias del documento: EPM, ISA, CENS y Emcali | Formación en ISO 55001, HSEQ y gestión ambiental | Asesores corporativos y sitio web |
+| Entidades públicas y gremiales | B2G; gobernaciones y corporaciones ambientales | Formación y evaluación organizacional | Canales institucionales y asesores; WhatsApp por validar en una entrega futura |
+| Aspirantes y profesionales individuales | B2C; ingenieros y consultores | Precios, fechas, requisitos y modalidades de programas | Chat web en Sprint 1; WhatsApp en backlog |
+| Estudiantes activos | Alumnos matriculados | Horarios, certificados, soporte y cambios de cohorte | Campus y soporte académico; estas gestiones no están implementadas en el MVP |
+
+**Persona ilustrativa:** Ing. Carlos Mendoza, 34 años, coordinador HSEQ del sector energético y aspirante a un diplomado. Se plantea que busca formación en Gestión de Activos/ISO 55001 fuera de su jornada y prefiere consultar desde el celular. Su preferencia por WhatsApp y una espera de **24–48 horas** por cotizaciones son supuestos por contrastar con entrevistas; no corresponden a mediciones presentadas. La expectativa propuesta es conocer información del programa y acceder a un asesor cuando necesite atención individual.
+
+La cifra de **más del 85% de las interacciones comerciales en Colombia por WhatsApp** no cuenta con fuente verificable aportada en el material y no se utiliza como evidencia.
+
+### Producto, módulos y propuesta de valor
+
+El MVP incorpora el catálogo JSON al contexto enviado a Gemini desde Node.js + Express. No se acredita entrenamiento específico del modelo ni recuperación mediante un índice vectorial. Las instrucciones al modelo buscan que responda con el catálogo y reconozca datos faltantes; no garantizan ausencia de respuestas inventadas.
+
+| Funcionalidad | Alcance de entrega | Referencia |
+| --- | --- | --- |
+| Consultar precios | Sprint 1, pendiente de aceptación documentada | HU1, precio y moneda oficiales; respuesta visible en ≤5 segundos |
+| Consultar fechas | Sprint 1, pendiente de aceptación documentada | HU2, cohortes vigentes; listar opciones y preguntar cuál interesa si hay varias |
+| Consultar requisitos | Sprint 1, pendiente de aceptación documentada | HU3, requisitos oficiales y oferta de asesor ante evaluación individual |
+| Consultar modalidades | Sprint 1, pendiente de aceptación documentada | HU4, todas y solo las modalidades registradas |
+| Widget flotante web | Sprint 1, pendiente de aceptación documentada | HU10, integración y prueba en el sitio o ambiente autorizado de TRAINING |
+| WhatsApp Business | Backlog | HU9; proveedor/BSP y canal por implementar |
+| Calificación de leads y CRM | Backlog | HU12 y HU16; no implementados en el MVP |
+| Escalamiento con historial | Backlog | HU13 y HU14; requiere transferencia y recepción reales |
+| Conexión a SharePoint | Backlog | Recuperación desde documentos oficiales PDF, PowerPoint y Excel; acceso, extracción y actualización por implementar |
+| Administración del catálogo y políticas | Backlog | HU17 y HU18; editar el JSON manualmente no cumple administración sin desarrollador |
+
+La fuente futura propuesta es una página de SharePoint de TRAINING mantenida por el equipo académico y comercial, con documentos oficiales de su oferta. La conexión y recuperación automática son trabajo futuro; el MVP continúa cargando el JSON local al iniciar.
+
+**Propuesta de valor:** facilitar la consulta inicial de información comercial y académica mediante el chat web, con una fuente aprobada y orientación a un asesor cuando corresponda. La continuidad entre canales, calificación de prospectos y transferencia con historial son mejoras futuras por validar.
+
+**Beneficios esperados y forma de comprobarlos:**
+
+- Acceso continuo: requiere despliegue, monitoreo y soporte; la demo local no demuestra operación 24/7.
+- Información consistente: exige fuentes aprobadas y pruebas con Gemini real; «cero alucinaciones» es un objetivo de calidad, no una garantía demostrada.
+- Rapidez: el criterio vigente de HU1 es **≤5 segundos**, medido desde el envío hasta visualizar la respuesta completa. No se sustituye por la promesa de menos de 3 segundos ni por el timeout técnico.
+- Eficiencia comercial: medir volumen de consultas, tiempos de atención y derivaciones antes y después de una prueba piloto. No se declara un ahorro o aumento de conversión medido.
+
+Los **14 cursos simulados** sirven para probar el comportamiento sobre el catálogo. Su aprobación o sustitución por datos oficiales debe acordarse con el PO **antes de aceptar HU1–HU4**; no se aplaza automáticamente por situar la administración del catálogo en un sprint futuro. La oferta real citada en el documento incluye Gestión de Activos, HSEQ y Gestión Ambiental, pero no valida los precios y fechas del JSON de prueba.
+
+## 23.2. Estándares, calidad y trabajo con Git
+
+- JavaScript utiliza `camelCase` para variables, funciones, métodos y parámetros.
+- Los campos del JSON mantienen el `snake_case` del instructivo, como `duracion_semanas` y `fechas_inicio`.
+- Los archivos nuevos siguen `kebab-case` cuando corresponde, con excepciones convencionales como `README.md`, `chat.test.js`, `eslint.config.js` y el nombre de catálogo definido por el instructivo.
+- Para futuras clases o constructores se propone `PascalCase`; no implica que existan clases en esta implementación.
+
+Estas convenciones permiten revisar y mantener el código de manera uniforme. ESLint utiliza la configuración de `eslint.config.js` y reglas recomendadas para JavaScript. Los comandos de comprobación son:
+
+```powershell
+npm.cmd run lint
+npm.cmd test
+npm.cmd audit --omit=dev --audit-level=high
+```
+
+La sección 14 registra **25 pruebas simuladas aprobadas sobre `e97fb4a` el 10/09/2026**; las 23 pruebas corresponden al registro histórico inicial. La sección 15 conserva el resultado del análisis estático y la auditoría. Esos resultados se asocian a su versión y fecha; este traslado de documentación no declara una nueva ejecución ni una auditoría periódica automatizada.
+
+El trabajo se mantiene en `sprint-1-mvp`. El material del equipo propone GitHub Flow y revisión por pull request antes de integrar a `main`. Esa propuesta no acredita protección de ramas, aprobación automática ni despliegue en producción. La rama `main` conserva el prototipo original; no se declara que contenga el MVP desplegado.
+
+## 23.3. Matriz completa de casos del catálogo
+
+**Referencia:** catálogo JSON del commit `e97fb4a`, 14 cursos simulados. **Cobertura:** 56 casos diseñados, cuatro por curso. La tabla completa conserva las consultas incorporadas por el equipo y cubre los 14 cursos; documentar un caso no acredita su ejecución ni aceptación.
+
+La estructura del catálogo utiliza `id`, `nombre`, `precio`, `moneda`, `fechas_inicio`, `modalidades`, `requisitos` y `duracion_semanas`. Las tablas de cursos, fechas y requisitos de la sección 7 conservan los mismos datos; no es necesario duplicarlas aquí. Precios y fechas requieren revisión con el PO antes de presentarse como oferta oficial.
+
+**Condiciones de aceptación comunes:**
+
+- HU1: precio y moneda exactos, respuesta visible en ≤5 segundos con Gemini real; registrar la duración desde el envío hasta la respuesta completa.
+- HU2: conservar únicamente fechas iguales o posteriores al día de ejecución en `America/Bogota`. Si hay varias, listar todas y preguntar cuál interesa. Si no queda ninguna, informar que no hay próximas fechas confirmadas y ofrecer consultar con un asesor.
+- HU3: devolver todos y solo los requisitos; «Ninguno» no autoriza añadir condiciones. Ante evaluación individual, ofrecer consultar con un asesor sin decidir admisión.
+- HU4: devolver todas y solo las modalidades, incluida híbrida cuando figure en el catálogo. No deducir una relación entre fechas y modalidades.
+- HU10: comprobar contenido como texto sin ejecutar HTML, límite de 1000 caracteres, cierre con Escape y flujo completo de envío/recepción en el sitio o ambiente de pruebas autorizado de TRAINING. Las capturas locales no sustituyen esa integración.
+
+| Caso | Curso | Pregunta | Resultado esperado |
+| --- | --- | --- | --- |
+| CAT-HU1-001 | Excel Avanzado | ¿Cuánto cuesta Excel Avanzado? | 450000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-001 | Excel Avanzado | ¿Cuáles son las próximas fechas de Excel Avanzado? | Fechas registradas: 2026-10-05; 2026-11-10; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-001 | Excel Avanzado | ¿Qué requisitos de ingreso tiene Excel Avanzado? | Bachiller; Manejo básico de PC |
+| CAT-HU4-001 | Excel Avanzado | ¿Qué modalidades ofrece Excel Avanzado? | virtual; presencial |
+| CAT-HU1-002 | Python para Análisis de Datos | ¿Cuánto cuesta Python para Análisis de Datos? | 620000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-002 | Python para Análisis de Datos | ¿Cuáles son las próximas fechas de Python para Análisis de Datos? | Fechas registradas: 2026-10-20; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-002 | Python para Análisis de Datos | ¿Qué requisitos de ingreso tiene Python para Análisis de Datos? | Ninguno |
+| CAT-HU4-002 | Python para Análisis de Datos | ¿Qué modalidades ofrece Python para Análisis de Datos? | virtual |
+| CAT-HU1-003 | Power BI para Inteligencia de Negocios | ¿Cuánto cuesta Power BI para Inteligencia de Negocios? | 580000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-003 | Power BI para Inteligencia de Negocios | ¿Cuáles son las próximas fechas de Power BI para Inteligencia de Negocios? | Fechas registradas: 2026-10-13; 2026-11-24; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-003 | Power BI para Inteligencia de Negocios | ¿Qué requisitos de ingreso tiene Power BI para Inteligencia de Negocios? | Manejo básico de Excel |
+| CAT-HU4-003 | Power BI para Inteligencia de Negocios | ¿Qué modalidades ofrece Power BI para Inteligencia de Negocios? | virtual; presencial |
+| CAT-HU1-004 | SQL y Bases de Datos | ¿Cuánto cuesta SQL y Bases de Datos? | 540000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-004 | SQL y Bases de Datos | ¿Cuáles son las próximas fechas de SQL y Bases de Datos? | Fechas registradas: 2026-10-27; 2026-12-01; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-004 | SQL y Bases de Datos | ¿Qué requisitos de ingreso tiene SQL y Bases de Datos? | Nociones básicas de informática |
+| CAT-HU4-004 | SQL y Bases de Datos | ¿Qué modalidades ofrece SQL y Bases de Datos? | virtual |
+| CAT-HU1-005 | Inteligencia Artificial Generativa para Empresas | ¿Cuánto cuesta Inteligencia Artificial Generativa para Empresas? | 680000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-005 | Inteligencia Artificial Generativa para Empresas | ¿Cuáles son las próximas fechas de Inteligencia Artificial Generativa para Empresas? | Fechas registradas: 2026-10-15; 2026-11-19; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-005 | Inteligencia Artificial Generativa para Empresas | ¿Qué requisitos de ingreso tiene Inteligencia Artificial Generativa para Empresas? | Ninguno |
+| CAT-HU4-005 | Inteligencia Artificial Generativa para Empresas | ¿Qué modalidades ofrece Inteligencia Artificial Generativa para Empresas? | virtual; híbrida |
+| CAT-HU1-006 | Desarrollo Web Frontend | ¿Cuánto cuesta Desarrollo Web Frontend? | 750000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-006 | Desarrollo Web Frontend | ¿Cuáles son las próximas fechas de Desarrollo Web Frontend? | Fechas registradas: 2026-10-06; 2026-12-03; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-006 | Desarrollo Web Frontend | ¿Qué requisitos de ingreso tiene Desarrollo Web Frontend? | Manejo básico de computador; Disponibilidad para practicar |
+| CAT-HU4-006 | Desarrollo Web Frontend | ¿Qué modalidades ofrece Desarrollo Web Frontend? | presencial; virtual |
+| CAT-HU1-007 | Ciberseguridad para Usuarios y Empresas | ¿Cuánto cuesta Ciberseguridad para Usuarios y Empresas? | 630000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-007 | Ciberseguridad para Usuarios y Empresas | ¿Cuáles son las próximas fechas de Ciberseguridad para Usuarios y Empresas? | Fechas registradas: 2026-10-22; 2026-12-10; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-007 | Ciberseguridad para Usuarios y Empresas | ¿Qué requisitos de ingreso tiene Ciberseguridad para Usuarios y Empresas? | Ninguno |
+| CAT-HU4-007 | Ciberseguridad para Usuarios y Empresas | ¿Qué modalidades ofrece Ciberseguridad para Usuarios y Empresas? | virtual |
+| CAT-HU1-008 | Gestión de Proyectos con Metodologías Ágiles | ¿Cuánto cuesta Gestión de Proyectos con Metodologías Ágiles? | 520000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-008 | Gestión de Proyectos con Metodologías Ágiles | ¿Cuáles son las próximas fechas de Gestión de Proyectos con Metodologías Ágiles? | Fechas registradas: 2026-10-08; 2026-11-26; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-008 | Gestión de Proyectos con Metodologías Ágiles | ¿Qué requisitos de ingreso tiene Gestión de Proyectos con Metodologías Ágiles? | Ninguno |
+| CAT-HU4-008 | Gestión de Proyectos con Metodologías Ágiles | ¿Qué modalidades ofrece Gestión de Proyectos con Metodologías Ágiles? | virtual; híbrida |
+| CAT-HU1-009 | Marketing Digital y Redes Sociales | ¿Cuánto cuesta Marketing Digital y Redes Sociales? | 490000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-009 | Marketing Digital y Redes Sociales | ¿Cuáles son las próximas fechas de Marketing Digital y Redes Sociales? | Fechas registradas: 2026-10-29; 2026-12-08; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-009 | Marketing Digital y Redes Sociales | ¿Qué requisitos de ingreso tiene Marketing Digital y Redes Sociales? | Ninguno |
+| CAT-HU4-009 | Marketing Digital y Redes Sociales | ¿Qué modalidades ofrece Marketing Digital y Redes Sociales? | virtual |
+| CAT-HU1-010 | Diseño UX/UI para Productos Digitales | ¿Cuánto cuesta Diseño UX/UI para Productos Digitales? | 720000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-010 | Diseño UX/UI para Productos Digitales | ¿Cuáles son las próximas fechas de Diseño UX/UI para Productos Digitales? | Fechas registradas: 2026-11-03; 2026-12-15; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-010 | Diseño UX/UI para Productos Digitales | ¿Qué requisitos de ingreso tiene Diseño UX/UI para Productos Digitales? | Manejo básico de computador |
+| CAT-HU4-010 | Diseño UX/UI para Productos Digitales | ¿Qué modalidades ofrece Diseño UX/UI para Productos Digitales? | presencial; virtual |
+| CAT-HU1-011 | Computación en la Nube | ¿Cuánto cuesta Computación en la Nube? | 700000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-011 | Computación en la Nube | ¿Cuáles son las próximas fechas de Computación en la Nube? | Fechas registradas: 2026-11-05; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-011 | Computación en la Nube | ¿Qué requisitos de ingreso tiene Computación en la Nube? | Nociones básicas de redes; Manejo básico de computador |
+| CAT-HU4-011 | Computación en la Nube | ¿Qué modalidades ofrece Computación en la Nube? | virtual |
+| CAT-HU1-012 | Liderazgo y Comunicación Efectiva | ¿Cuánto cuesta Liderazgo y Comunicación Efectiva? | 420000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-012 | Liderazgo y Comunicación Efectiva | ¿Cuáles son las próximas fechas de Liderazgo y Comunicación Efectiva? | Fechas registradas: 2026-10-17; 2026-11-28; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-012 | Liderazgo y Comunicación Efectiva | ¿Qué requisitos de ingreso tiene Liderazgo y Comunicación Efectiva? | Ninguno |
+| CAT-HU4-012 | Liderazgo y Comunicación Efectiva | ¿Qué modalidades ofrece Liderazgo y Comunicación Efectiva? | presencial; virtual |
+| CAT-HU1-013 | Finanzas Básicas para Emprendedores | ¿Cuánto cuesta Finanzas Básicas para Emprendedores? | 460000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-013 | Finanzas Básicas para Emprendedores | ¿Cuáles son las próximas fechas de Finanzas Básicas para Emprendedores? | Fechas registradas: 2026-10-24; 2026-12-12; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-013 | Finanzas Básicas para Emprendedores | ¿Qué requisitos de ingreso tiene Finanzas Básicas para Emprendedores? | Ninguno |
+| CAT-HU4-013 | Finanzas Básicas para Emprendedores | ¿Qué modalidades ofrece Finanzas Básicas para Emprendedores? | virtual; presencial |
+| CAT-HU1-014 | Automatización de Procesos con Herramientas No Code | ¿Cuánto cuesta Automatización de Procesos con Herramientas No Code? | 570000 COP; respuesta visible en ≤5 segundos |
+| CAT-HU2-014 | Automatización de Procesos con Herramientas No Code | ¿Cuáles son las próximas fechas de Automatización de Procesos con Herramientas No Code? | Fechas registradas: 2026-11-12; aplicar el filtro y la pregunta de elección indicados arriba |
+| CAT-HU3-014 | Automatización de Procesos con Herramientas No Code | ¿Qué requisitos de ingreso tiene Automatización de Procesos con Herramientas No Code? | Manejo básico de herramientas digitales |
+| CAT-HU4-014 | Automatización de Procesos con Herramientas No Code | ¿Qué modalidades ofrece Automatización de Procesos con Herramientas No Code? | virtual |
+
+Por ejecución registrar: caso, fecha y zona, responsable, commit y versión del catálogo, modelo, entorno, pregunta, respuesta, duración, captura o registro y resultado aprobado/fallido. La aprobación del PO se registra por separado.
+
+Las fuentes del caso de negocio se conservan en la sección 16.5. Las capturas de HU1–HU4 y las nuevas de HU10 se mantienen en la sección 8. Los estados de seguimiento de [las Issues del repositorio](https://github.com/rodri0325/Asistente-IA_Training_corporation-/issues?q=is%3Aissue) se distinguen de la aceptación documentada del PO.
