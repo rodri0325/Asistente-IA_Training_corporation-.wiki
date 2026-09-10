@@ -156,3 +156,38 @@ Se adopta **GitHub Flow**:
 - `main` → código estable.
 - `sprint-1-mvp` → rama de desarrollo del Sprint 1.
 - Toda integración a la rama principal requiere Pull Request + aprobación + paso exitoso de pruebas y linter.
+---
+
+### 3. Catálogo y Validación — Sprint 1
+
+**Actualización:** 2026-04-10  
+**Alcance:** HU1–HU4 y HU10 · 18 puntos · Estado: En validación
+
+#### Fuente y estructura del catálogo
+
+El backend carga al iniciar el archivo `backend/data/catalogo_cursos.json` (commit `e97fb4a`).  
+Cada objeto contiene: `id`, `nombre`, `precio`, `moneda`, `fechas_inicio`, `modalidades`, `requisitos` y `duracion_semanas`.
+
+**Importante:**
+
+- Los 14 cursos son **simulados**.
+- No existe aún extracción automática desde SharePoint.
+- La aprobación o sustitución de estos datos por el Product Owner sigue pendiente.
+- No representan una oferta comercial confirmada.
+
+| ID | Curso | Precio | Inicios | Modalidades | Requisitos | Semanas |
+|---|---|---|---|---|---|---:|
+| curso-001 | Excel Avanzado | 450000 COP | 2026-10-05; 2026-11-10 | virtual; presencial | Bachiller; Manejo básico de PC | 6 |
+| curso-002 | Python para Análisis de Datos | 620000 COP | 2026-10-20 | virtual | Ninguno | 8 |
+| curso-003 | Power BI para Inteligencia de Negocios | 580000 COP | 2026-10-13; 2026-11-24 | virtual; presencial | Manejo básico de Excel | 6 |
+| curso-004 | SQL y Bases de Datos | 540000 COP | 2026-10-27; 2026-12-01 | virtual | Nociones básicas de informática | 7 |
+| curso-005 | Inteligencia Artificial Generativa para Empresas | 680000 COP | 2026-10-15; 2026-11-19 | virtual; híbrida | Ninguno | 5 |
+| curso-006 | Desarrollo Web Frontend | 750000 COP | 2026-10-06; 2026-12-03 | presencial; virtual | Manejo básico de computador; Disponibilidad para practicar | 10 |
+| curso-007 | Ciberseguridad para Usuarios y Empresas | 630000 COP | 2026-10-22; 2026-12-10 | virtual | Ninguno | 6 |
+| curso-008 | Gestión de Proyectos con Metodologías Ágiles | 520000 COP | 2026-10-08; 2026-11-26 | virtual; híbrida | Ninguno | 5 |
+| curso-009 | Marketing Digital y Redes Sociales | 490000 COP | 2026-10-29; 2026-12-08 | virtual | Ninguno | 6 |
+| curso-010 | Diseño UX/UI para Productos Digitales | 720000 COP | 2026-11-03; 2026-12-15 | presencial; virtual | Manejo básico de computador | 8 |
+| curso-011 | Computación en la Nube | 700000 COP | 2026-11-05 | virtual | Nociones básicas de redes; Manejo básico de computador | 8 |
+| curso-012 | Liderazgo y Comunicación Efectiva | 420000 COP | 2026-10-17; 2026-11-28 | presencial; virtual | Ninguno | 4 |
+| curso-013 | Finanzas Básicas para Emprendedores | 460000 COP | 2026-10-24; 2026-12-12 | virtual; presencial | Ninguno | 5 |
+| curso-014 | Automatización de Procesos con Herramientas No Code | 570000 COP | 2026-11-12 | virtual | Manejo básico de herramientas digitales | 6 |
