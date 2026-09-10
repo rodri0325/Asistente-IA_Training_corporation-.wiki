@@ -79,3 +79,42 @@ El sector de servicios empresariales en Colombia muestra recuperación impulsada
 - Comportamiento: Busca especializarse en ISO 55001 fuera de su horario laboral (noches y fines de semana).  
 - Frustración: Enviar formularios de contacto web y esperar 24-48 horas por una respuesta.  
 - Expectativa: Consultar precios, fechas y modalidades de inmediato desde su celular.
+### Sección 3. Producto o Servicio
+
+#### 3.1 Descripción del Producto / Servicio
+
+El **Asistente IA Comercial y Académico** es una solución conversacional basada en arquitectura RAG (Retrieval-Augmented Generation). Está diseñada para automatizar la atención inicial de prospectos y el soporte básico a estudiantes de TRAINING Corporation S.A.S.
+
+**Fuente de conocimiento actual (Sprint 1)**  
+El sistema consume un archivo JSON estructurado (`catalogo_cursos.json`) que actúa como fuente única de verdad. Este catálogo es **simulado** y contiene 14 cursos de prueba.  
+
+**Visión futura de la fuente de conocimiento**  
+Se conectará a una página de **SharePoint** de TRAINING Corporation, donde el equipo académico y comercial mantendrá documentos oficiales (PDF, PowerPoint, Excel) con la oferta formativa real. El asistente recuperará información verificada desde esos documentos.
+
+**Módulos y Funcionalidades**
+
+| #  | Funcionalidad                     | Alcance          | Descripción                                                                 |
+|----|-----------------------------------|------------------|-----------------------------------------------------------------------------|
+| 1  | Consultas de Precios              | Sprint 1 (MVP)   | Devuelve el costo exacto en COP del programa consultado                     |
+| 2  | Consultas de Fechas               | Sprint 1 (MVP)   | Informa las fechas de inicio oficiales registradas                          |
+| 3  | Consultas de Requisitos           | Sprint 1 (MVP)   | Muestra los prerrequisitos académicos o de experiencia                      |
+| 4  | Consultas de Modalidades          | Sprint 1 (MVP)   | Detalla si el programa está disponible en Virtual, Presencial o Híbrida     |
+| 5  | Widget de Chat Web                | Sprint 1 (MVP)   | Interfaz flotante e interactiva para el sitio web institucional             |
+| 6  | Canal WhatsApp Business           | Backlog Futuro   | Integración vía API para atención desde el celular                          |
+| 7  | Calificación de Leads             | Backlog Futuro   | Identificación automática del nivel de interés                              |
+| 8  | Escalamiento a Humano             | Backlog Futuro   | Transferencia de la sesión al asesor con historial completo                 |
+| 9  | Conexión a SharePoint             | Backlog Futuro   | Extracción automática de información desde documentos oficiales (PDF, PPT, Excel) |
+| 10 | Panel Administrativo              | Backlog Futuro   | Módulo para actualizar el catálogo sin necesidad de programar               |
+
+**Aclaración sobre los datos de prueba (Sprint 1)**  
+El catálogo utilizado en esta entrega consta de **14 programas simulados**. Este conjunto permite validar el motor conversacional, el rendimiento del widget y las pruebas. En sprints posteriores se reemplazará por la oferta formativa real B2B de la empresa (Diplomado en Gestión de Activos ISO 55001, HSEQ, Gestión Ambiental, etc.).
+
+#### 3.2 Propuesta de Valor
+
+> “Asistente conversacional web de TRAINING Corporation que responde con información verificada del catálogo oficial (precios, fechas, requisitos y modalidades) en menos de 5 segundos, con cero alucinaciones, y preparado para evolucionar hacia WhatsApp, calificación de leads y conexión directa a SharePoint.”
+
+**Beneficios clave para TRAINING Corporation**
+- Atención inmediata fuera del horario laboral.
+- Respuestas estrictamente fundamentadas en el catálogo oficial (cero alucinaciones).
+- Reducción significativa del tiempo dedicado a preguntas repetitivas de primer nivel.
+- Base técnica lista para escalar a canales adicionales y a la fuente de conocimiento real (SharePoint).
