@@ -3,7 +3,7 @@
 
 > Historias tomadas del backlog (Épica 1: Atención conversacional básica, Épica 2: Canal WhatsApp y sitio web). Estimación en puntos de historia (escala Fibonacci: 1-2-3-5-8-13); ajustar según la métrica que use el equipo. 
 
-**Actualización: 2026-09-10.** El alcance de Sprint 1 conforme al instructivo es **HU1, HU2, HU3, HU4 y HU10 (18 puntos)**, con el canal web. La ratificación de esta planificación y la aceptación final por el Product Owner (PO) están pendientes. HU5, HU6, HU7, HU8, HU9 y HU11 permanecen en el backlog para próximos sprints; se conservan sus criterios y estimaciones.
+**Actualización: 2026-08-20.** El alcance de Sprint 1 conforme al instructivo es **HU1, HU2, HU3, HU4 y HU10 (18 puntos)**, con el canal web. La ratificación de esta planificación y la aceptación final por el Product Owner (PO) están pendientes. HU5, HU6, HU7, HU8, HU9 y HU11 permanecen en el backlog para próximos sprints; se conservan sus criterios y estimaciones.
 
 Las cinco historias seleccionadas están **En validación**. El catálogo local contiene **14 cursos de prueba, sin aprobación del PO**; su existencia no acredita que precios, fechas, requisitos o modalidades sean oficiales. La matriz de validación del catálogo está en [[Catalogo-y-validacion-Sprint-1]].
 
