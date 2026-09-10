@@ -247,6 +247,71 @@ Se adopta **GitHub Flow**:
 - Toda integración a la rama principal requiere Pull Request + aprobación + paso exitoso de pruebas y linter.
 ---
 
+# Reporte de Incidentes y Errores Tecnicos: Integracion del Motor de IA (API Gemini)
+
+**Proyecto:** Asistente IA - TRAINING Corporation  
+**Sprint:** Sprint 1 - MVP  
+**Modulo:** Backend (`backend/app.js` / `backend/server.js`) y Servicio Externo Gemini  
+**Estado:** Resuelto / En Mitigacion  
+
+---
+
+## 1. Resumen Ejecutivo del Incidente
+
+Durante las pruebas de integracion entre la interfaz web (`public/chat.js`), el servidor backend en Node.js/Express y la API de Google Gemini, se detecto un fallo recurrente donde la interfaz del chatbot mostraba el mensaje de error:
+> "No se puede comunicar con Gemini"
+
+El analisis del comportamiento confirmo que el servidor Node.js iniciaba correctamente en el puerto local (`http://localhost:5000`). Sin embargo, la ejecucion del endpoint `POST /chat` fallaba al realizar la solicitud hacia el proveedor de IA debido a la configuracion invalida del modelo en el archivo `.env` y a inestabilidades en la version del nuevo modelo seleccionado.
+
+---
+
+## 2. Detalle de Errores Encontrados
+
+### Bug #01: Indisponibilidad / Inexistencia del Modelo `gemini-2.5-flash`
+
+* **Descripcion:** La variable de entorno `.env` estaba configurada con `GEMINI_MODEL=gemini-2.5-flash`. Al realizar la peticion a la API de Google desde la aplicacion backend, el servicio respondia con un error debido a que el nombre del modelo no estaba disponible o no existia en la plataforma del proveedor.
+* **Causa Raiz:** Incompatibilidad o error de identificador en el nombre de la version del modelo especificada en las variables de entorno del servidor.
+* **Impacto en el MVP:**
+  * Bloqueo total de la comunicacion en la interfaz web del widget de chat (HU10).
+  * Generacion de respuestas de error HTTP 502 (Error del servicio Gemini) o HTTP 503 (Falta de clave de API / modelo valido) hacia el cliente.
+* **Accion Correctiva:**
+  * Actualizar la variable `GEMINI_MODEL` en el archivo `.env` apuntando a un identificador de modelo oficial y soportado por la API de Google Gemini.
+
+---
+
+### Bug #02: Inestabilidad y Latencia en las Respuestas del Modelo `gemini-3.6`
+
+* **Descripcion:** Al migrar la configuracion hacia la version `gemini-3.6`, se registraron comportamientos inestables en las respuestas del chatbot, incluyendo variaciones altas en el tiempo de procesamiento y fallos esporadicos de conexion.
+* **Causa Raiz:** Inestabilidad en la disponibilidad de cuotas o fluctuaciones de latencia en los endpoints de la API para el modelo `gemini-3.6`.
+* **Impacto en el MVP:**
+  * Riesgo de incumplimiento del criterio de aceptacion de la HU1, el cual exige que la respuesta completa se entregue en un tiempo menor o igual a 5 segundos.
+  * Riesgo de excepciones por tiempo de espera agotado (HTTP 504 Timeout) o limite de tasa de peticiones (HTTP 429 Rate Limit).
+* **Accion Correctiva:**
+  * Implementar un manejo estricto de excepciones en el backend para capturar errores de red o del proveedor y retornar mensajes legibles al usuario sin interrumpir el servidor Node.js.
+  * Realizar pruebas de latencia y seleccionar una version estable del modelo para el entorno de ejecucion.
+
+---
+
+## 3. Matriz de Codigos de Error del Backend
+
+Para mitigar fallos en la integracion, el backend gestiona y responde con los siguientes codigos de estado HTTP:
+
+| Codigo HTTP | Condicion Registrada | Accion de Mitigacion / Mensaje al Usuario |
+| :--- | :--- | :--- |
+| **400** | Entrada invalida | Validar que el mensaje tenga entre 1 y 1000 caracteres. |
+| **429** | Cuota del proveedor agotada | Notificar al usuario sobre el limite de uso temporal de la API. |
+| **502** | Error del servicio Gemini | Retornar respuesta amable sugiriendo contactar a un asesor humano. |
+| **503** | Falta clave de API / modelo invalido | Notificar error de configuracion en `.env`. |
+| **504** | Tiempo de espera agotado (Timeout) | Manejar la demora del modelo si supera el tiempo limite. |
+
+---
+
+## 4. Recomendaciones para la Wiki y Cierre del Sprint
+
+1. **Alineacion de Archivos de Configuracion:** Verificar que el archivo `.env.example` en el repositorio contenga nombres de modelos validos y actualizados.
+2. **Medicion de Latencia:** Completar las pruebas manuales registrando el tiempo exacto de respuesta de la API real para certificar el cumplimiento de la meta de menor o igual a 5 segundos.
+3. **Manejo de Respuestas de Respaldos (Fallback):** Garantizar que ante cualquier caida del servicio externo, el sistema remita al usuario a un asesor humano sin exponer detalles internos de la aplicacion.
+
 ### 3. Catálogo y Validación — Sprint 1
 
 **Actualización:** 2026-04-10  
