@@ -118,3 +118,41 @@ El catálogo utilizado en esta entrega consta de **14 programas simulados**. Est
 - Respuestas estrictamente fundamentadas en el catálogo oficial (cero alucinaciones).
 - Reducción significativa del tiempo dedicado a preguntas repetitivas de primer nivel.
 - Base técnica lista para escalar a canales adicionales y a la fuente de conocimiento real (SharePoint).
+## Documentación Técnica, Calidad y Pruebas
+
+### 1. Estándares de Código y Nombramiento
+
+- **JavaScript (Backend y Frontend):** `camelCase` para variables, funciones y métodos.
+- **Estructuras de datos y JSON:** `snake_case` para las claves del catálogo.
+- **Archivos y módulos:** `kebab-case`.
+- **Clases y componentes:** `PascalCase`.
+
+**Justificación:** Seguir las convenciones oficiales de la comunidad Node.js/JavaScript facilita la lectura por pares y reduce errores de integración.
+
+### 2. Calidad de Software y Análisis Estático
+
+#### 2.1 Herramienta de Análisis Estático
+
+Se utiliza **ESLint** configurado con reglas recomendadas para JavaScript ES6+.
+
+```bash
+npm run lint
+```
+
+Resultado actual: **0 errores / 0 advertencias**.
+
+#### 2.2 Auditoría de Seguridad
+
+```bash
+npm audit --omit=dev --audit-level=high
+```
+
+Resultado: **0 vulnerabilidades de severidad alta o crítica** en dependencias de producción.
+
+#### 2.3 Estrategia de Ramas (Git)
+
+Se adopta **GitHub Flow**:
+
+- `main` → código estable.
+- `sprint-1-mvp` → rama de desarrollo del Sprint 1.
+- Toda integración a la rama principal requiere Pull Request + aprobación + paso exitoso de pruebas y linter.
