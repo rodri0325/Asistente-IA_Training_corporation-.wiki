@@ -374,15 +374,19 @@ El catálogo no contiene información sobre criterios de evaluación, notas mín
 
 - El widget debe poder abrirse.
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/355cc8ef-c1f6-4eb0-a62f-a16498d3c8dc" />
+
 ---
 - El usuario debe poder escribir una pregunta.
 <img width="266" height="83" alt="image" src="https://github.com/user-attachments/assets/c9752547-690e-40fb-b443-42435e93995d" />
+
 ---
 - La pregunta debe poder enviarse.
 <img width="265" height="251" alt="image" src="https://github.com/user-attachments/assets/5a6eccae-cabc-4e76-918a-00dcf91456d5" />
+
 ---
 - El widget debe poder cerrarse.
 <img width="265" height="83" alt="image" src="https://github.com/user-attachments/assets/54335e52-3dbc-4671-9977-7d275fa99e9f" />
+
 
 ---
 
