@@ -22,6 +22,95 @@ Consulta **Sprint-1-Planning-Detallado** para la planificación completa y los p
 
 ---
 
+# Descripción del MVP
+
+El MVP está compuesto por una interfaz web de chat que permite al usuario escribir preguntas relacionadas con los cursos.
+
+La pregunta es enviada al backend, que carga el catálogo de cursos y construye la solicitud al modelo Gemini. El modelo genera la respuesta utilizando la información disponible en el catálogo.
+
+La clave de la API de Gemini se mantiene en variables de entorno y no se expone en el frontend.
+
+### Flujo general
+
+```text
+┌──────────────────┐
+│      Usuario     │
+│   Chat / Widget  │
+└────────┬─────────┘
+         │ Pregunta
+         ▼
+┌──────────────────┐
+│     Backend      │
+│ Node.js +        │
+│ Express          │
+└────────┬─────────┘
+         │
+         ├──────────────► Catálogo JSON
+         │
+         ▼
+┌──────────────────┐
+│   Gemini API     │
+│ Generación de    │
+│ respuesta        │
+└────────┬─────────┘
+         │
+         ▼
+┌──────────────────┐
+│ Respuesta al     │
+│ usuario          │
+└──────────────────┘
+```
+
+---
+
+# Tecnologías utilizadas
+
+- **Node.js 22.13+**
+- **Express**
+- **JavaScript**
+- **HTML / CSS**
+- **Gemini API**
+- **JSON**
+- **Git / GitHub**
+- **ESLint**
+- **Node.js Test Runner**
+
+La comunicación con Gemini se realiza mediante solicitudes REST utilizando `fetch`, sin utilizar un SDK específico del proveedor.
+
+---
+
+# Estructura del proyecto
+
+```text
+/
+├── backend/
+│   ├── app.js
+│   ├── server.js
+│   └── data/
+│       └── catalogo_cursos.json
+│
+├── public/
+│   ├── chat.html
+│   └── ...
+│
+├── tests/
+│   └── chat.test.js
+│
+├── docs/
+│   └── sprint-1.md
+│
+├── .env.example
+├── .gitignore
+├── eslint.config.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+El archivo `backend/data/catalogo_cursos.json` constituye la fuente de datos utilizada por el MVP para responder las consultas relacionadas con los cursos.
+
+---
+
 ## Caso de Negocio — Training Corporation S.A.S.
 
 ### Sección 1. Descripción del Negocio
