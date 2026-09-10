@@ -293,17 +293,35 @@ El catálogo no contiene información sobre criterios de evaluación, notas mín
 
 ### Criterios de aceptación
 
-- Debe mostrar los requisitos registrados.
-- Si el catálogo indica "Ninguno", no debe agregar requisitos adicionales.
-- Si la información solicitada no existe en el catálogo, debe indicarlo y ofrecer consultar con un asesor.
-- Si determinar el cumplimiento de los requisitos exige una evaluación individual, debe ofrecer consultar con un asesor sin decidir la admisión del usuario.
-- Los requisitos deben validarse con el PO antes de aprobar la HU.
+### Caso Positivo (CP-HU3-01)
+* **Dado:** que «Excel Avanzado» exige Bachiller y Manejo básico de PC.
+* **Cuándo:** el usuario consulta: `«¿Qué requisitos necesito para entrar a Excel Avanzado?»`.
+* **Debe pasar:** que el asistente mencione con exactitud ambos requisitos y no añada exigencias no listadas (como certificaciones previas).
 
-**Ejemplo:**
+**Evidencia:**
+<img width="473" height="255" alt="image" src="https://github.com/user-attachments/assets/467688eb-b517-4703-a356-2135aa75b184" />
 
-> ¿Qué requisitos tiene Python para Análisis de Datos?
 
-**Respuesta esperada:** No se exigen requisitos de ingreso.
+---
+
+### Caso Negativo (CN-HU3-02)
+* **Dado:** que el catálogo no contiene notas de aprobación ni reglas de calificación.
+* **Cuándo:** el usuario consulta: `«¿Con qué nota mínima apruebo Excel Avanzado?»`.
+* **Debe pasar:** que el asistente reconozca que no tiene esa información en el catálogo y sugiera consultar con un asesor, sin inventar escalas de notas.
+
+**Evidencia:**
+<img width="471" height="302" alt="image" src="https://github.com/user-attachments/assets/0e16eb87-ac9c-4aed-87e7-0d921c33a4b4" />
+
+
+---
+
+### Caso Límite (CL-HU3-03)
+* **Dado:** que «Python para Análisis de Datos» tiene como requisito ["Ninguno"].
+* **Cuándo:** el usuario consulta: `«¿Qué conocimientos previos o requisitos pide Python para Análisis de Datos?»`.
+* **Debe pasar:** que el asistente aclare explícitamente que no se exigen requisitos de ingreso previos y no asuma conocimientos de programación.
+
+**Evidencia:**
+<img width="471" height="231" alt="image" src="https://github.com/user-attachments/assets/7ff53aa7-b25c-40be-88ea-3c5ae1fb8d6a" />
 
 ---
 
@@ -315,16 +333,34 @@ El catálogo no contiene información sobre criterios de evaluación, notas mín
 
 ### Criterios de aceptación
 
-- Debe informar las modalidades registradas.
-- No debe inventar modalidades.
-- No debe asociar una modalidad específica a una fecha si esa relación no está registrada.
-- Las modalidades deben validarse con el PO antes de aprobar la HU.
+### Caso Positivo (CP-HU4-01)
+* **Dado:** que «Excel Avanzado» cuenta con modalidades virtual y presencial.
+* **Cuándo:** el usuario consulta: `«¿En qué modalidades puedo estudiar Excel Avanzado?»`.
+* **Debe pasar:** que el asistente enumere ambas modalidades (virtual y presencial) sin asociar erróneamente una fecha específica a una modalidad.
 
-**Ejemplo:**
+**Evidencia:**
+<img width="485" height="260" alt="image" src="https://github.com/user-attachments/assets/4de41a65-c16f-4e3f-b2b3-b10376e14846" />
 
-> ¿Qué modalidades tiene Power BI?
+---
 
-**Respuesta esperada:** Virtual y presencial.
+### Caso Negativo (CN-HU4-02)
+* **Dado:** que «SQL y Bases de Datos» solo se ofrece en modalidad virtual.
+* **Cuándo:** el usuario consulta: `«¿Puedo cursar SQL y Bases de Datos de forma presencial?»`.
+* **Debe pasar:** que el asistente aclare que solo está disponible de forma virtual y no confirme disponibilidad presencial.
+
+**Evidencia:**
+<img width="471" height="286" alt="image" src="https://github.com/user-attachments/assets/4aa3facc-d388-4a44-bf27-04d733008610" />
+
+---
+
+### Caso Límite (CL-HU4-03)
+* **Dado:** que «Inteligencia Artificial Generativa para Empresas» se ofrece en modalidades virtual e híbrida.
+* **Cuándo:** el usuario consulta: `«¿Qué modalidades tiene el curso de Inteligencia Artificial Generativa?»`.
+* **Debe pasar:** que el asistente mencione específicamente virtual e híbrida, sin añadir presencial tradicional.
+
+**Evidencia:**
+<img width="485" height="225" alt="image" src="https://github.com/user-attachments/assets/109aa6b5-6896-4a59-aa58-6fb918570136" />
+
 
 ---
 
