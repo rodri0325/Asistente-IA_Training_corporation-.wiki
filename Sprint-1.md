@@ -526,39 +526,81 @@ No se reportaron vulnerabilidades de dependencias de ejecución en la consulta r
 
 ## 16.1 Descripción del negocio
 
-TRAINING Corporation requiere mecanismos de atención que permitan responder de manera rápida las preguntas frecuentes de estudiantes y prospectos relacionadas con su oferta académica.
-
-El asistente desarrollado busca automatizar la primera etapa de atención mediante inteligencia artificial, permitiendo consultar información disponible sobre los cursos y remitiendo al usuario hacia un asesor cuando la información requerida no esté disponible.
-
-La información específica sobre misión y visión de TRAINING Corporation deberá ser validada con fuentes proporcionadas por la organización antes de incorporarla como información oficial del Business Case.
-
-## 16.2 Análisis de mercado
-
-El análisis de mercado debe completarse con información actual y fuentes confiables relacionadas con:
-
-- Educación y formación.
-- Educación virtual.
-- Capacitación empresarial.
-- Uso de herramientas de inteligencia artificial en atención al cliente.
-
-No se incorporan cifras de mercado sin una fuente verificable.
-
-## 16.3 Producto / servicio
-
-El producto desarrollado es un **asistente de inteligencia artificial para atención inicial**, accesible mediante una interfaz web.
-
-Su función principal es responder preguntas frecuentes sobre los cursos disponibles utilizando un catálogo estructurado.
-
-### Propuesta de valor
-
-El asistente busca:
-
-- Reducir el tiempo necesario para obtener información básica.
-- Facilitar el acceso a la información de los cursos.
-- Automatizar consultas frecuentes.
-- Mantener las respuestas fundamentadas en un catálogo definido.
-- Permitir que las consultas que no pueda resolver sean orientadas hacia un asesor.
-
+Training Corporation S.A.S. es una organización colombiana que ofrece servicios de **Formación, Consultoría y Evaluación organizacional**, certificados bajo ISO 9001, dirigidos a mejorar la competitividad de las organizaciones que la contratan. Su portafolio de servicios incluye Gestión Organizacional, Gestión de Activos, Gestión Ambiental, Diseño de Eventos de Formación, Seguridad y Salud en el Trabajo, y Eficiencia Energética [[1]](https://www.trainingcorporation.com.co/).
+ 
+La empresa tiene presencia en 20 departamentos de Colombia (Antioquia, Atlántico, Santander, Cundinamarca, Valle del Cauca, entre otros) y ha comenzado su expansión internacional, con negocios concretados en Costa Rica y El Salvador [[2]](https://www.trainingcorporation.com.co/empresa/).
+ 
+Su base de clientes está concentrada principalmente en el **sector energético e industrial** (empresas como EPM, ISA, EBSA, CENS, Electrohuila, Emcali) y entidades públicas (gobernaciones, cámaras de comercio) [[1]](https://www.trainingcorporation.com.co/). Un ejemplo representativo de su oferta formativa actual es el *Diplomado en Gestión de Activos* (120 horas, modalidad virtual), que otorga una titulación adicional para auditorías bajo la norma ISO 55001 [[1]](https://www.trainingcorporation.com.co/).
+ 
+**Dato pendiente de validar:** el sitio no detalla el tamaño de la organización (número de empleados, facturación) ni el año de fundación. Esta información debe solicitarse directamente al cliente para completar la ficha del negocio.
+ 
+---
+ 
+## 16.2. Misión y Visión
+ 
+El sitio web **no tiene secciones separadas y rotuladas explícitamente como "Misión" y "Visión"**. En su lugar, presenta un **"Propósito Empresarial"** que cumple una función equivalente:
+ 
+> Como empresa que fortalece el crecimiento de las organizaciones mediante la transferencia de conocimientos en servicios de evaluación, formación, consultoría y asesoría, Training Corporation S.A.S. proyecta para 2030 alcanzar su meta de ventas y consolidar su presencia nacional e internacional, a partir de la mejora de la calidad de vida de sus grupos de interés [[2]](https://www.trainingcorporation.com.co/empresa/).
+ 
+Este propósito se apoya en lineamientos estratégicos publicados en el sitio:
+ 
+**Valores:** Respeto, Responsabilidad, Unidad, Honestidad [[2]](https://www.trainingcorporation.com.co/empresa/).
+ 
+**Principios:** Inclusividad, Relevancia, Capacidad de respuesta, Sostenibilidad [[2]](https://www.trainingcorporation.com.co/empresa/).
+ 
+**Coherencia con la solución propuesta:** el propósito empresarial (transferencia de conocimiento y formación) es coherente con un asistente de IA orientado a facilitar el acceso a información sobre programas de formación. Sin embargo, dado que no existe una Visión formal publicada, se recomienda **validar directamente con el cliente** si desea que se use este "Propósito Empresarial" como equivalente de Misión/Visión, o si existe un documento interno oficial con esa redacción.
+ 
+---
+ 
+## 16.3. Análisis de Mercado
+ 
+### 16.3.1 Investigación de mercado
+ 
+Se identificaron los siguientes hechos verificables sobre el mercado en el que opera Training Corporation, con fuente y fecha:
+ 
+- El sector de servicios empresariales en Colombia (que incluye consultoría, entre otros subsectores) mostró señales de recuperación durante 2025, impulsado por la reactivación de proyectos corporativos y la aceleración de la transformación digital [[3]](https://americaretail-malls.com/paises/colombia/servicios-empresariales-retoman-impulso-en-2025/) (América Retail, 2025).
+- A nivel de clientes reales, el portafolio de Training Corporation está concentrado en empresas del sector energético (generación, transmisión y distribución eléctrica) y entidades públicas, lo que sugiere que su mercado principal actual es **B2B industrial/energético**, no formación al consumidor final [[1]](https://www.trainingcorporation.com.co/).
+**Limitación importante (declarada explícitamente, no se debe ocultar):** no encontré una fuente específica, actual y confiable sobre el tamaño del mercado colombiano de consultoría en gestión de activos, HSEQ o formación corporativa industrial. Los reportes de mercado disponibles en la búsqueda (Mordor Intelligence, Business Research Insights, DBK, entre otros) corresponden a mercados globales, de EE. UU. o de España, y a categorías demasiado amplias (consultoría de gestión en general) para representar con precisión el nicho específico de Training Corporation. **No incorporo esas cifras aquí** porque aplicarlas a este caso sería una extrapolación no verificada. Se recomienda complementar esta sección con fuentes especializadas en Colombia, por ejemplo: DANE (Encuesta de servicios), Fenalco, gremios de gestión de activos (IAM Colombia — de hecho Training Corporation ya es miembro corporativo de IAM según su sitio [[1]](https://www.trainingcorporation.com.co/)), o un estudio de mercado directo con el cliente.
+ 
+### 16.3.2 Segmentación del Mercado
+ 
+Con base en los datos reales disponibles, se identifican provisionalmente dos segmentos:
+ 
+1. **Grandes empresas del sector energético e industrial** (clientes actuales confirmados: EPM, ISA, EBSA, CENS, Electrohuila, Emcali, entre otros [[1]](https://www.trainingcorporation.com.co/)) — necesitan cumplimiento normativo, gestión de activos bajo ISO 55001, HSEQ y gestión ambiental.
+2. **Entidades públicas y gremiales** (gobernaciones, cámaras de comercio, corporaciones ambientales como CORNARE, CORANTIOQUIA [[1]](https://www.trainingcorporation.com.co/)) — requieren formación y evaluación organizacional dentro de marcos regulatorios del sector público.
+**Pendiente:** esta segmentación se basa únicamente en los logos de clientes publicados en la página de inicio, no en un estudio de segmentación formal. Debe validarse con el equipo comercial del cliente antes de tratarse como definitiva.
+ 
+### 16.3.3 Clientes Objetivo
+ 
+No se encontró en el sitio información sobre comportamientos, preferencias o journey de compra de los clientes objetivo (esto normalmente no se publica en un sitio corporativo). Esta información **debe obtenerse mediante entrevistas directas con el cliente** (por ejemplo, con el área comercial o de mercadeo de Training Corporation), ya que no es un dato que pueda inferirse de forma confiable únicamente desde la web pública.
+ 
+---
+ 
+## 16.4. Producto o Servicio
+ 
+### 16.4.1 Descripción del Producto/Servicio
+ 
+El producto desarrollado en este proyecto es un **asistente de inteligencia artificial** para atención inicial de consultas frecuentes sobre la oferta de formación de Training Corporation, accesible mediante un widget de chat web. En su versión MVP (Sprint 1), el asistente responde preguntas sobre precios, fechas de inicio, requisitos y modalidades, utilizando un catálogo estructurado como fuente única de verdad, evitando inventar información no presente en dicho catálogo.
+ 
+**Aclaración obligatoria por trazabilidad:** el catálogo actual (14 cursos simulados tipo Excel, Python, Power BI, etc.) **no corresponde a la oferta real y verificada** de Training Corporation, la cual —según su sitio web— gira en torno a diplomados y formación en Gestión de Activos, HSEQ, Gestión Ambiental y temas regulatorios [[1]](https://www.trainingcorporation.com.co/). El equipo ya confirmó que este catálogo es un dato de prueba temporal y que se reemplazará por la oferta formativa real del cliente en próximas entregas — esto debe quedar registrado explícitamente en el backlog para no perderse.
+ 
+### 16.4.2 Propuesta de Valor
+ 
+Basada en el propósito empresarial real del cliente (transferencia de conocimiento y cercanía con sus grupos de interés [[2]](https://www.trainingcorporation.com.co/empresa/)), la propuesta de valor del asistente es:
+ 
+- Reducir el tiempo de respuesta ante preguntas frecuentes de estudiantes/prospectos sobre los programas de formación.
+- Mantener la coherencia y confiabilidad de la información entregada, alineada con los valores de Responsabilidad y Honestidad que la empresa declara públicamente [[2]](https://www.trainingcorporation.com.co/empresa/).
+- Ofrecer un punto de contacto disponible que remita al usuario hacia un asesor humano cuando la información no esté disponible en el catálogo, evitando dar respuestas inventadas.
+---
+ 
+## 16.5. Fuentes consultadas
+ 
+| # | Fuente | Fecha de consulta | Enlace |
+|---|--------|--------------------|--------|
+| 1 | Training Corporation S.A.S. — Página de inicio | 10 sep 2026 | https://www.trainingcorporation.com.co/ |
+| 2 | Training Corporation S.A.S. — Nuestra Empresa | 10 sep 2026 | https://www.trainingcorporation.com.co/empresa/ |
+| 3 | América Retail — "Servicios empresariales retoman impulso en 2025" | 10 sep 2026 | https://americaretail-malls.com/paises/colombia/servicios-empresariales-retoman-impulso-en-2025/ |
+ 
 ---
 
 # 17. Backlog y pendientes
