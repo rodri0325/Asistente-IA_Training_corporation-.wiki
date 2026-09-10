@@ -242,15 +242,35 @@ El catálogo no contiene información sobre criterios de evaluación, notas mín
 
 ### Criterios de aceptación
 
-- El sistema debe mostrar las fechas registradas.
-- Si existen varias fechas, debe informar todas las fechas correspondientes.
-- No debe asociar una fecha con una modalidad si dicha relación no está definida en el catálogo.
+### Caso Positivo (CP-HU2-01)
+* **Dado:** que «Python para Análisis de Datos» tiene registrada una única fecha futura 2026-10-20.
+* **Cuándo:** el usuario consulta: `«¿Cuándo inicia Python para Análisis de Datos?»`.
+* **Debe pasar:** que el asistente responda con la fecha exacta 2026-10-20.
 
-**Ejemplo:**
+**Evidencia:**
+<img width="487" height="243" alt="image" src="https://github.com/user-attachments/assets/d1f47e44-e435-4737-a937-55b46bccebb3" />
 
-> ¿Cuáles son las fechas de inicio de Excel Avanzado?
 
-**Respuesta esperada:** 5 de octubre de 2026 y 10 de noviembre de 2026.
+---
+
+### Caso Negativo (CN-HU2-02)
+* **Dado:** que para un curso determinado no existen fechas iguales o posteriores a la fecha actual.
+* **Cuándo:** el usuario consulta por las próximas fechas de inicio de ese curso.
+* **Debe pasar:** que el asistente responda expresamente que no tiene próximas fechas confirmadas y ofrezca contactar con un asesor.
+
+**Evidencia:**
+<img width="482" height="340" alt="image" src="https://github.com/user-attachments/assets/1e28e892-2f8d-4d92-abfe-d6df5a5c115c" />
+
+
+---
+
+### Caso Límite (CL-HU2-03)
+* **Dado:** que «Excel Avanzado» tiene dos fechas de inicio: 2026-10-05 y 2026-11-10.
+* **Cuándo:** el usuario consulta: `«¿Cuáles son las fechas disponibles para Excel Avanzado?»`.
+* **Debe pasar:** que el asistente liste ambas fechas (2026-10-05 y 2026-11-10) y pregunte explícitamente al usuario cuál le interesa.
+
+**Evidencia:**
+<img width="487" height="297" alt="image" src="https://github.com/user-attachments/assets/e7404e36-d14f-4a87-bae4-b52e26ed0ffe" />
 
 ---
 
