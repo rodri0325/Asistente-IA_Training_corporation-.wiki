@@ -2,11 +2,6 @@
 
 ## 1. Información general
 
-**Proyecto:** Asistente IA — TRAINING Corporation  
-**Sprint:** Sprint 1 — MVP  
-**Repositorio:** `https://github.com/rodri0325/Asistente-IA_Training_corporation-`  
-**Rama:** `sprint-1-mvp`
-
 El objetivo de este Sprint es desarrollar una primera versión funcional de un asistente de inteligencia artificial orientado a la atención inicial de estudiantes y prospectos de TRAINING Corporation.
 
 El MVP permite realizar consultas sobre cursos disponibles, principalmente relacionadas con **precios, fechas de inicio, requisitos y modalidades**, utilizando un catálogo local de información como fuente de consulta.
