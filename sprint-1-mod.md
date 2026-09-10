@@ -1,3 +1,5 @@
+> **Nota de alcance del Sprint 1 (10/09/2026):** la propuesta Web + WhatsApp, operación 24/7, calificación de leads, transferencia automática e integración con CRM corresponde a la visión completa del producto y a entregas futuras. El Sprint 1 actual comprende **HU1, HU2, HU3, HU4 y HU10**, con canal web y **18 puntos**, en estado **En validación**. Consulte [[Sprint-1-Planning-Detallado]] para la planificación vigente y los pendientes de revisión con el PO.
+
 #  Sprint 1 (MVP V1)
 > **Proyecto:** Asistente IA Comercial y Académico — TRAINING Corporation S.A.S.  
 > **Asignatura:** Proyecto Integrador 2  
@@ -93,7 +95,7 @@ El sistema se conecta a un catálogo estructurado que actúa como fuente única 
 | 9 | **Panel Administrativo** | Backlog Futuro | Módulo web para actualizar el catálogo de programas y políticas sin necesidad de programar. |
  
 > **Aclaración sobre los Datos de Prueba (Sprint 1):**
-> El catálogo utilizado en esta primera entrega consta de **14 programas simulados** (Excel Avanzado, Python, Power BI, SQL, IA Generativa, etc.). Este conjunto de datos permite validar el motor conversacional, el rendimiento del widget y las 23 pruebas unitarias automatizadas. En los siguientes Sprints se actualizará con la oferta formativa real B2B de la empresa (*Diplomado en Gestión de Activos ISO 55001*, *HSEQ*, *Gestión Ambiental*).
+> El catálogo utilizado en esta primera entrega consta de **14 programas simulados** (Excel Avanzado, Python, Power BI, SQL, IA Generativa, etc.). Este conjunto de datos permite validar el motor conversacional, el rendimiento del widget y las 25 pruebas automatizadas con Gemini simulado verificadas el 10/09/2026. En los siguientes Sprints se actualizará con la oferta formativa real B2B de la empresa (*Diplomado en Gestión de Activos ISO 55001*, *HSEQ*, *Gestión Ambiental*).
  
 ### 3.2 Propuesta de Valor
  
