@@ -191,3 +191,52 @@ Cada objeto contiene: `id`, `nombre`, `precio`, `moneda`, `fechas_inicio`, `moda
 | curso-012 | Liderazgo y Comunicación Efectiva | 420000 COP | 2026-10-17; 2026-11-28 | presencial; virtual | Ninguno | 4 |
 | curso-013 | Finanzas Básicas para Emprendedores | 460000 COP | 2026-10-24; 2026-12-12 | virtual; presencial | Ninguno | 5 |
 | curso-014 | Automatización de Procesos con Herramientas No Code | 570000 COP | 2026-11-12 | virtual | Manejo básico de herramientas digitales | 6 |
+
+### 4. Pruebas Funcionales Manuales (HU1–HU4 y HU10)
+
+#### Criterios de aceptación críticos
+
+- **HU1 (Precios):** Respuesta exacta en COP. Tiempo de visibilidad ≤ 5 segundos.
+- **HU2 (Fechas):** Solo fechas ≥ día de ejecución (zona America/Bogota). Si hay varias, listarlas y preguntar cuál interesa. Si no queda ninguna, informar que no hay próximas fechas confirmadas.
+- **HU3 (Requisitos):** Devolver exactamente los del catálogo. “Ninguno” significa que no hay requisitos de ingreso. Si se requiere evaluación individual, ofrecer consultar con un asesor.
+- **HU4 (Modalidades):** Devolver todas y solo las modalidades registradas (incluyendo híbrida cuando corresponda).
+- **HU10 (Widget):** Sanitización contra XSS (HTML como texto plano), límite de 1000 caracteres y cierre con la tecla Esc.
+
+#### Matriz de casos básicos (56 casos)
+
+Dado el curso indicado y el catálogo de esta versión, cuando se envía la pregunta, debe pasar el resultado esperado.
+
+| Caso        | Curso                                               | Pregunta                                                                                | Resultado esperado                                                                                       |
+|-------------|-----------------------------------------------------|-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| CAT-HU1-001 | Excel Avanzado                                      | ¿Cuánto cuesta Excel Avanzado?                                                          | 450000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-001 | Excel Avanzado                                      | ¿Cuáles son las próximas fechas de Excel Avanzado?                                      | Fechas: 2026-10-05; 2026-11-10 (aplicar filtro de fechas futuras)                                        |
+| CAT-HU3-001 | Excel Avanzado                                      | ¿Qué requisitos de ingreso tiene Excel Avanzado?                                        | Bachiller; Manejo básico de PC                                                                           |
+| CAT-HU4-001 | Excel Avanzado                                      | ¿Qué modalidades ofrece Excel Avanzado?                                                 | virtual; presencial                                                                                      |
+| CAT-HU1-002 | Python para Análisis de Datos                       | ¿Cuánto cuesta Python para Análisis de Datos?                                           | 620000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-002 | Python para Análisis de Datos                       | ¿Cuáles son las próximas fechas de Python para Análisis de Datos?                       | Fechas: 2026-10-20                                                                                       |
+| CAT-HU3-002 | Python para Análisis de Datos                       | ¿Qué requisitos de ingreso tiene Python para Análisis de Datos?                         | Ninguno                                                                                                  |
+| CAT-HU4-002 | Python para Análisis de Datos                       | ¿Qué modalidades ofrece Python para Análisis de Datos?                                  | virtual                                                                                                  |
+| CAT-HU1-003 | Power BI para Inteligencia de Negocios              | ¿Cuánto cuesta Power BI para Inteligencia de Negocios?                                  | 580000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-003 | Power BI para Inteligencia de Negocios              | ¿Cuáles son las próximas fechas de Power BI para Inteligencia de Negocios?              | Fechas: 2026-10-13; 2026-11-24                                                                           |
+| CAT-HU3-003 | Power BI para Inteligencia de Negocios              | ¿Qué requisitos de ingreso tiene Power BI para Inteligencia de Negocios?                | Manejo básico de Excel                                                                                   |
+| CAT-HU4-003 | Power BI para Inteligencia de Negocios              | ¿Qué modalidades ofrece Power BI para Inteligencia de Negocios?                         | virtual; presencial                                                                                      |
+| CAT-HU1-004 | SQL y Bases de Datos                                | ¿Cuánto cuesta SQL y Bases de Datos?                                                    | 540000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-004 | SQL y Bases de Datos                                | ¿Cuáles son las próximas fechas de SQL y Bases de Datos?                                | Fechas: 2026-10-27; 2026-12-01                                                                           |
+| CAT-HU3-004 | SQL y Bases de Datos                                | ¿Qué requisitos de ingreso tiene SQL y Bases de Datos?                                  | Nociones básicas de informática                                                                          |
+| CAT-HU4-004 | SQL y Bases de Datos                                | ¿Qué modalidades ofrece SQL y Bases de Datos?                                           | virtual                                                                                                  |
+| CAT-HU1-005 | Inteligencia Artificial Generativa para Empresas    | ¿Cuánto cuesta Inteligencia Artificial Generativa para Empresas?                        | 680000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-005 | Inteligencia Artificial Generativa para Empresas    | ¿Cuáles son las próximas fechas de Inteligencia Artificial Generativa paraEmpresas?    | Fechas: 2026-10-15; 2026-11-19                                                                           |
+| CAT-HU3-005 | Inteligencia Artificial Generativa para Empresas    | ¿Qué requisitos de ingreso tiene Inteligencia Artificial Generativa para Empresas?      | Ninguno                                                                                                  |
+| CAT-HU4-005 | Inteligencia Artificial Generativa para Empresas    | ¿Qué modalidades ofrece Inteligencia Artificial Generativa para Empresas?               | virtual; híbrida                                                                                         |
+| CAT-HU1-006 | Desarrollo Web Frontend                             | ¿Cuánto cuesta Desarrollo Web Frontend?                                                 | 750000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-006 | Desarrollo Web Frontend                             | ¿Cuáles son las próximas fechas de Desarrollo Web Frontend?                             | Fechas: 2026-10-06; 2026-12-03                                                                           |
+| CAT-HU3-006 | Desarrollo Web Frontend                             | ¿Qué requisitos de ingreso tiene Desarrollo Web Frontend?                               | Manejo básico de computador; Disponibilidad para practicar                                               |
+| CAT-HU4-006 | Desarrollo Web Frontend                             | ¿Qué modalidades ofrece Desarrollo Web Frontend?                                        | presencial; virtual                                                                                      |
+| CAT-HU1-007 | Ciberseguridad para Usuarios y Empresas             | ¿Cuánto cuesta Ciberseguridad para Usuarios y Empresas?                                 | 630000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-007 | Ciberseguridad para Usuarios y Empresas             | ¿Cuáles son las próximas fechas de Ciberseguridad para Usuarios y Empresas?             | Fechas: 2026-10-22; 2026-12-10                                                                           |
+| CAT-HU3-007 | Ciberseguridad para Usuarios y Empresas             | ¿Qué requisitos de ingreso tiene Ciberseguridad para Usuarios y Empresas?               | Ninguno                                                                                                  |
+| CAT-HU4-007 | Ciberseguridad para Usuarios y Empresas             | ¿Qué modalidades ofrece Ciberseguridad para Usuarios y Empresas?                        | virtual                                                                                                  |
+| CAT-HU1-008 | Gestión de Proyectos con Metodologías Ágiles        | ¿Cuánto cuesta Gestión de Proyectos con Metodologías Ágiles?                            | 520000 COP; respuesta visible en ≤5 segundos                                                             |
+| CAT-HU2-008 | Gestión de Proyectos con Metodologías Ágiles        | ¿Cuáles son las próximas fechas de Gestión de Proyectos con Metodologías Ágiles?        | Fechas: 2026-10-08; 2026-11-26                                                                           |
+| CAT-HU3-008 | Gestión de Proyectos con Metodologías Ágiles        | ¿Qué requisitos de ingreso tiene Gestión de Proyectos con Metodologías Ágiles?          | Ninguno                                                                                                  |
+| CAT-HU4-008 | Gestión de Proyectos con Metodologías Ágiles        | ¿Qué modalidades ofrece Gestión de Proyectos con Metodologías Ágiles?                   | virtual; híbrida                                                                                         |
