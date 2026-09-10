@@ -293,7 +293,7 @@ Los 56 casos manuales del catálogo están **diseñados**. Su matriz aún no acr
 
 **Reunión con Product Owner**  
 - Fecha: 31 de agosto de 2026  
-- Participantes: Christian Correa (PO), David Rodríguez, Alejandro Flórez, Juan Pablo Parra, David Bermúdez.  
+- Participantes: Christian Correa (PO), David Rodríguez, Alejandro Flórez, David Bermúdez.  
 - Acuerdos: Centrar el Sprint 1 en interfaz Web + catálogo simulado. Garantizar cero alucinaciones.
 <img width="1600" height="899" alt="image" src="https://github.com/user-attachments/assets/55308044-3929-46b7-8e6b-3fa0117c0a0c" />
 
@@ -307,7 +307,7 @@ Los 56 casos manuales del catálogo están **diseñados**. Su matriz aún no acr
 
 **Cierre de Sprint 1 y Demo Interna**  
 - Fecha: 5 de agosto de 2026  
-- Asistencia: Equipo completo.  
+- Asistencia: Equipo completo , al finalizar solo scrum y arquitecto.  
 - Actividades: Ejecución de `npm test` y `npm run lint`, verificación de matriz de pruebas y preparación del pitch.
 <img width="1919" height="1072" alt="Captura de pantalla 2026-09-05 130224" src="https://github.com/user-attachments/assets/5681bbff-415b-44d1-8e7d-26cfe009611c" />
 
