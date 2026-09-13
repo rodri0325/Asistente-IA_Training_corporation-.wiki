@@ -306,11 +306,130 @@ Para mitigar fallos en la integracion, el backend gestiona y responde con los si
 
 ---
 
-## 4. Recomendaciones para la Wiki y Cierre del Sprint
+# Reporte de Errores y Validación de Código
 
-1. **Alineacion de Archivos de Configuracion:** Verificar que el archivo `.env.example` en el repositorio contenga nombres de modelos validos y actualizados.
-2. **Medicion de Latencia:** Completar las pruebas manuales registrando el tiempo exacto de respuesta de la API real para certificar el cumplimiento de la meta de menor o igual a 5 segundos.
-3. **Manejo de Respuestas de Respaldos (Fallback):** Garantizar que ante cualquier caida del servicio externo, el sistema remita al usuario a un asesor humano sin exponer detalles internos de la aplicacion.
+**Asistente IA — TRAINING Corporation**
+
+**Generado:** 2026-09-10
+
+**Estado:** Análisis de Código y Pruebas
+
+## Resumen Ejecutivo
+
+- **Pruebas Automatizadas:** 25 pruebas aprobadas y 0 fallidas.
+- **Análisis Estático:** Se detectó 1 inconsistencia relacionada con el modelo de Gemini.
+- **Seguridad:** Se implementaron validaciones robustas.
+
+## 1. Estado de Pruebas Automatizadas
+
+### Resultado General: Aprobado
+
+| Categoría | Estado | Detalles |
+|---|---|---|
+| **Contrato HTTP** | Aprobado | Valida métodos, cabeceras y tipo de contenido. |
+| **Integración Gemini** | Aprobado | Verifica el envío correcto de instrucciones y catálogo. |
+| **Aislamiento de Instrucciones** | Aprobado | Previene la inyección de prompts en las solicitudes. |
+| **Validación de Entrada** | Aprobado | Rechaza datos vacíos, tipos incorrectos y excesos de longitud. |
+| **Manejo de Errores** | Aprobado | Controla adecuadamente 12 casos de fallo. |
+| **Archivos Privados** | Aprobado | Evita la exposición de archivos sensibles como `.env` o `backend/app.js`. |
+
+**Referencia:** `tests/chat.test.js` - Node.js Test Runner (commit `e97fb4a`)
+
+## 2. Errores Detectados
+
+### 2.1 Inconsistencia en el Modelo por Defecto de Gemini
+
+- **Severidad:** Media
+- **Archivo:** `backend/app.js` (Línea 38)
+
+El código utiliza `gemini-3.6-flash` como el modelo predeterminado, pero tanto el archivo `README` como el `.env.example` sugieren emplear `gemini-2.5-flash`.
+
+Aunque las pruebas emplean la versión 3.6, el servidor esperaría la versión 2.5 si se sigue estrictamente la documentación. Esto puede generar confusión o fallos si el modelo configurado no está disponible en la cuenta del usuario.
+
+**Recomendación:** Unificar el modelo utilizado en el código, las pruebas y la documentación.
+
+### 2.2 Diferencia en los Timeouts entre Cliente y Servidor
+
+- **Severidad:** Media (Advertencia)
+- **Archivos:** `public/chat.js` (Línea 73) y `backend/app.js` (Línea 68)
+
+El frontend cuenta con un tiempo de espera de **20,000 milisegundos (20 segundos)**, mientras que el backend cancela la operación a los **15,000 milisegundos (15 segundos)**.
+
+Como resultado, el backend puede finalizar la operación antes de que el cliente detecte su propio timeout, generando una experiencia inconsistente.
+
+**Recomendación:** Sincronizar ambos valores en **15 segundos**.
+
+### 2.3 Lenguaje del Modelo en las Pruebas
+
+- **Severidad:** Baja (Informativo)
+- **Archivo:** `tests/chat.test.js` (Líneas 13 y 30)
+
+Las pruebas inicializan el servidor utilizando el modelo `gemini-3.6-flash`.
+
+**Recomendación:** Alinear el modelo utilizado en las pruebas con el modelo definido en la documentación oficial del proyecto.
+
+## 3. Validaciones Implementadas
+
+### Validación de Entrada y Configuración
+
+- **Contenido JSON:** Se rechazan solicitudes con un tipo de contenido incorrecto, devolviendo un código `415`.
+- **Longitud y Tipos:** Se aceptan únicamente textos válidos cuya longitud se encuentre entre 1 y 1000 caracteres.
+- **Tamaño del Cuerpo:** Se limita el peso del cuerpo a un máximo de 8 KB, arrojando un error `413` si se supera.
+- **Clave API y Normalización:** Si no se detecta una clave válida, el sistema responde con un estado `503`. Además, se limpian los espacios en blanco y se eliminan prefijos innecesarios tanto en la clave como en el modelo.
+
+### Validación de Respuesta
+
+El sistema solo acepta respuestas cuyo motivo de finalización sea exitoso (`STOP`) y que contengan texto real.
+
+También se descartan pensamientos internos del modelo y se unen adecuadamente las distintas partes de texto recibidas.
+
+## 4. Manejo de Errores
+
+### Códigos HTTP Implementados
+
+| Código | Descripción |
+|---|---|
+| `200` | Operación exitosa. |
+| `400` | Entrada no válida o caracteres incorrectos. |
+| `413` | Cuerpo de la petición demasiado grande (> 8 KB). |
+| `415` | Tipo de contenido incorrecto. |
+| `429` | Cuota de solicitudes de Gemini agotada. |
+| `502` | Fallo general del proveedor o respuesta malformada. |
+| `503` | Falta de configuración o clave API ausente. |
+| `504` | Tiempo de espera agotado (> 15 segundos). |
+
+Se cubren en total **12 escenarios de fallo distintos**, contemplando caídas de red, bloqueos por seguridad y respuestas incompletas.
+
+## 5. Seguridad y Privacidad
+
+### Inyección de Prompts
+
+Se comprobó que la consulta ingresada por el usuario no se mezcla de forma indebida con las instrucciones del sistema.
+
+Los intentos de alterar maliciosamente el comportamiento del asistente se tratan únicamente como mensajes de usuario regulares.
+
+### Exposición de Archivos
+
+Se verificó que los archivos privados del proyecto, como `.env`, archivos de configuración del backend o catálogos internos, devuelvan un código `404` al intentar acceder a ellos desde el navegador.
+
+Esto permite únicamente el acceso a las vistas y recursos públicos necesarios.
+
+## 6. Pruebas Pendientes y Recomendaciones
+
+Las pruebas manuales con la API real de Gemini todavía se encuentran pendientes de medir la latencia para garantizar que las respuestas se entreguen en un tiempo menor o igual a **5 segundos**.
+
+### Acciones recomendadas por prioridad
+
+1. **Alta:** Sincronizar los tiempos de espera del cliente y del servidor a **15 segundos** para evitar incongruencias en la experiencia del usuario.
+2. **Media:** Actualizar el modelo por defecto a `gemini-2.5-flash` para alinearlo con la documentación oficial.
+3. **Baja:** Realizar las pruebas manuales utilizando una clave real en el archivo `.env` para verificar el rendimiento en un entorno real.
+
+
+El proyecto se encuentra en un estado sólido para continuar con su desarrollo.
+
+Cuenta con una arquitectura respaldada por **25 pruebas automatizadas aprobadas**, un esquema de seguridad frente a inyecciones de código y un buen manejo de errores.
+
+Solo resta ajustar los detalles de configuración y realizar las pruebas de latencia mencionadas para dar por concluido el ciclo de pruebas.
 
 ### 3. Catálogo y Validación — Sprint 1
 
