@@ -9,7 +9,7 @@
 
 ### Nota de alcance del Sprint 1 (10/09/2026)
 
-La visión completa del producto incluye canal WhatsApp, calificación de leads, transferencia a asesor humano y conexión a SharePoint como fuente de conocimiento.  
+La visión completa del producto incluye planeacion de futuras ingraciones, calificación de leads, transferencia a asesor humano y conexión a SharePoint como fuente de conocimiento.  
 
 **El Sprint 1 actual** comprende únicamente:
 
@@ -309,8 +309,6 @@ Para mitigar fallos en la integracion, el backend gestiona y responde con los si
 # Reporte de Errores y Validación de Código
 
 **Asistente IA — TRAINING Corporation**
-
-**Generado:** 2026-09-10
 
 **Estado:** Análisis de Código y Pruebas
 
