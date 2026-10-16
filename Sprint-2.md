@@ -1,4 +1,104 @@
 # Pruebas Automáticas de Software
+## 1. Estrategia
+ 
+Las pruebas automáticas se dividen en tres niveles, todos con Gemini y Meta **simulados** (no se usan claves reales):
+ 
+- **Backend:** peticiones HTTP reales contra un servidor Express local efímero, con el proveedor de IA y Meta reemplazados por dobles de prueba.
+- **Plugin PHP:** pruebas de contrato con dobles de las funciones de WordPress, en PHP 7.4 y 8.3.
+- **Navegador (E2E):** el plugin y el widget en un WordPress 6.8.3 local, manejados con Playwright y Microsoft Edge.
+| Herramienta | Qué ejecuta | Comando |
+| --- | --- | --- |
+| Ejecutor de pruebas de Node (`node:test`) | `tests/*.test.js`: chat, control de acceso, simulador de la demo y WhatsApp | `npm test` |
+| Pruebas de contrato PHP (`@php-wasm`) | `tests/php/plugin-test.php` en PHP 7.4 y 8.3 | `npm run test:php` |
+| Playwright con Edge | `e2e/wordpress.spec.js` sobre WordPress local con el backend en modo demo | `npm run test:wordpress` |
+| ESLint | Análisis estático; no es una prueba funcional | `npm run lint` |
+ 
+## 2. Funcionalidad, tipo de prueba y justificación
+ 
+| Funcionalidad | Tipo de prueba | Justificación |
+| --- | --- | --- |
+| Consulta de precio, fechas, requisitos y modalidades por `POST /chat` (HU1–HU4) | Integración | La funcionalidad existe solo cuando cooperan la ruta HTTP, la validación, las instrucciones con el catálogo y la llamada a Gemini. La prueba verifica la petición que sale hacia Gemini y la respuesta que recibe el usuario, sin gastar cuota ni depender de la red. |
+| Validación de entrada y errores del proveedor en `/chat` | Escenarios | Cada entrada inválida (vacía, de tipo incorrecto, demasiado larga, JSON roto) y cada fallo del proveedor (cuota, caída, tiempo agotado, respuesta bloqueada o incompleta) es un caso distinto con un resultado esperado propio. Se comprueba también que el error no exponga detalles del proveedor. |
+| Aislamiento de la pregunta frente a las instrucciones del modelo | Integración | La defensa consiste en dónde se coloca el texto del usuario en la petición a Gemini. Solo se puede verificar inspeccionando la petición real que genera el backend. |
+| Control de acceso de `/chat`: orígenes autorizados (CORS) y preflight | Integración | Depende del orden de los componentes de Express y de las cabeceras HTTP. Una prueba aislada de una función no detectaría un middleware mal ubicado. |
+| Cuota de 30 preguntas por minuto por IP | Integración, con reloj inyectado | La cuota depende del tiempo; inyectar el reloj permite comprobar el límite y su reinicio sin esperar un minuto real. |
+| Validación de la configuración de orígenes y límites; capacidad acotada del registro de IP | Unitarias | Son funciones con entradas y salidas definidas que no necesitan servidor. Son rápidas y localizan el fallo con precisión. |
+| Webhook de WhatsApp: verificación de Meta, firma HMAC y respuesta al mensaje (HU9) | Integración | Recorre el camino completo teléfono → webhook → Gemini → Meta con ambos proveedores simulados, incluida la firma calculada sobre los bytes originales del cuerpo. |
+| Robustez del webhook: acuse rápido, duplicados, orden por remitente, lotes y fallos de envío | Escenarios | Son situaciones concretas de Meta (reintentos, lotes de 101 mensajes, timeouts) con un resultado esperado cada una. |
+| Plugin PHP: validación de la URL, ajustes y carga del widget | Unitarias (contrato) | El plugin es un conjunto de funciones PHP. Con dobles de WordPress se comprueban en PHP 7.4 y 8.3 sin instalar WordPress. No equivale a una instalación real; por eso hay E2E. |
+| Widget dentro de WordPress: envío, errores, reintento, activación y apagado (HU10) | E2E | Solo un navegador real con WordPress, el plugin y el backend de otro origen demuestra que el usuario puede abrir el chat, preguntar y ver la respuesta. |
+| Presentación segura y experiencia en pantalla: texto sin HTML, aislamiento de estilos, foco y vista móvil | E2E | Dependen del navegador real: Shadow DOM, estilos del tema y tamaño de pantalla de 390 × 844. |
+| Simulador de respuestas de la demo | Unitarias, con una prueba de integración | Cada regla del simulador (curso, fecha, aclaración, dato ausente) es una función pura. La prueba de integración comprueba que funciona a través del servicio real de consulta, sin API ni red. |
+| Servicio del frontend y no publicación de archivos privados (`.env`, código, catálogo) | Integración | Se pide cada ruta al servidor real y se verifica el código HTTP. |
+ 
+## 3. Cobertura: camino feliz y flujo alternativo
+ 
+Regla: cada funcionalidad entregada debe tener al menos una prueba del camino feliz y otra de un flujo alternativo. Los nombres son los de las pruebas del repositorio.
+ 
+| Funcionalidad | Camino feliz | Flujo alternativo |
+| --- | --- | --- |
+| HU1 · precio | `HU1-HU4: contrato HTTP…` (subprueba «¿Cuánto cuesta Excel Avanzado?») | Subprueba «¿Tienen un curso de Medicina?» y, en la demo, `Pide aclaración ante varios cursos…` |
+| HU2 · fechas de inicio | `HU1-HU4…` (subprueba «¿Cuándo empieza…?») | Demo: `Filtra fechas pasadas usando la fecha del prompt…` y `Sin fecha del prompt utiliza el día en Bogotá…` |
+| HU3 · requisitos | `HU1-HU4…` (subprueba de requisitos) | Demo: `No inventa datos fuera del catálogo…` |
+| HU4 · modalidades | `HU1-HU4…` (subprueba virtual o presencial) | Demo: `Distingue otros cursos y devuelve solo las modalidades del curso consultado` |
+| Entrada y proveedor de `/chat` | `Une partes de texto y excluye pensamientos del proveedor` | `Rechaza mensajes vacíos…`, `Controla JSON malformado…`, `Sin clave devuelve un error explícito…`, `Fallos del proveedor se traducen a errores seguros` |
+| Aislamiento de instrucciones | `HU1-HU4…` verifica que el catálogo va en las instrucciones y la pregunta, aparte | `La consulta no se inserta en las instrucciones de sistema` |
+| CORS y preflight | `WordPress autorizado recibe respuesta y CORS exacto…`, `OPTIONS permite POST…` | `Orígenes ajenos, null o inválidos se rechazan…`, `Rechaza preflight de otros orígenes, métodos o cabeceras…` |
+| Cuota por IP | `La cuota usa la IP real y se reinicia al terminar la ventana` (respuestas 200 dentro del límite y tras el reinicio) | La misma prueba verifica el 429 con `Retry-After`; además, `Los orígenes rechazados no consumen cuota…` |
+| WhatsApp · verificación y mensaje de texto | `Meta verifica el webhook…`, `La firma cubre los bytes originales y el texto recorre Gemini y WhatsApp` | `Rechaza firma ausente, inválida…`, `Configuración ausente impide…`, `Audio, texto vacío y texto demasiado largo…`, `Fallos de Gemini envían una respuesta segura…` |
+| WhatsApp · duplicados, orden y lotes | `Procesa todos los entries, changes y mensajes manteniendo orden por remitente` | `Acusa recibo antes de que Gemini termine y deduplica…`, `Rechaza un lote de 101 mensajes completo…`, `Un timeout de Meta no reenvía un ID duplicado…` |
+| Plugin PHP | Aserciones `Valid URL…` y `Valid enabled widget enqueues one script` | `Reject invalid URL…`, `Invalid URL disables widget`, `Disabled widget enqueues nothing`, `Malformed checkbox cannot enable` |
+| HU10 · widget en WordPress | `WordPress envía una consulta al backend de otro origen…`, `consultar un curso desde la portada…` | `una conexión fallida restaura la pregunta y permite reintentar`, `guardar HTTP remoto informa el error y deshabilita el widget`, `sin configuración no se monta…` |
+| Activar y desactivar el chat | `desactivar evita cargar el archivo y activar vuelve a mostrar la burbuja` | PHP: `Disabled by default` |
+| Presentación segura | `el chat original y la página independiente conservan el envío` | `las respuestas se muestran como texto y no ejecutan HTML` |
+ 
+**Funcionalidades con una sola prueba** (no cumplen aún la regla de dos): el servicio del frontend y la no publicación de archivos privados (`Sirve el frontend y no publica archivos privados…`, que comprueba ambos casos en una prueba) y el panel en móvil con foco y cierre con Escape (`el panel cabe en móvil…`).
+ 
+## 4. Estado de ejecución
+ 
+| Verificación | Resultado | Fuente |
+| --- | --- | --- |
+| `npm test` con el catálogo de 14 cursos (último commit) | 67 pruebas aprobadas, 0 fallidas (46 de nivel superior más subpruebas), unos 4 segundos | Presentación; confirmado al ejecutar el repositorio |
+| `npm test` con el catálogo de 31 cursos (árbol de trabajo actual) | **58 aprobadas, 9 fallidas** | Ejecución sobre el código actual |
+| `npm run test:php` | 54 aserciones aprobadas en PHP 7.4 y 54 en PHP 8.3 | Presentación; confirmado al ejecutar |
+| `npm run test:wordpress` (E2E) | 11 pruebas aprobadas según la presentación; **no se ejecutaron de nuevo** | Presentación |
+| `npm run lint` | Sin errores | Presentación |
+| Paquete instalable del plugin | Generado y verificado | Presentación |
+ 
+**Efecto del catálogo nuevo.** La presentación describe un catálogo de 14 cursos simulados; el código actual trae 31 cursos de TRAINING. Las 9 fallas están todas en `tests/demo-responder.test.js`, porque ese archivo y los alias del simulador (`scripts/demo-responder.js`) siguen apuntando a los cursos antiguos (Excel, Python, Power BI…). Las pruebas E2E también comprueban textos de «Excel Avanzado» contra el simulador, por lo que es previsible que fallen con el catálogo nuevo; no pude ejecutarlas.
+ 
+Las pruebas del chat (`HU1-HU4…`) siguen aprobando con el catálogo nuevo porque Gemini está simulado: verifican que el catálogo viaje en las instrucciones, no que las respuestas sean correctas.
+ 
+## 5. Qué confirman y qué no demuestran
+ 
+Según la presentación y el código, el resultado verde **sí confirma**:
+ 
+- Validación de entrada, errores del proveedor traducidos de forma segura y ausencia de detalles internos en las respuestas.
+- CORS por origen autorizado, cuota por IP y firma del webhook de Meta.
+- Deduplicación de eventos y no exposición de archivos privados del backend.
+- Que el widget funciona dentro de un WordPress local con el plugin activo.
+**No demuestra:**
+ 
+- Respuestas correctas del modelo real: todas las pruebas usan Gemini simulado.
+- Una conversación real con WhatsApp: no se pudo conectar con Meta, y el webhook solo se probó con Meta simulado.
+- Tiempo de respuesta ≤ 5 s de HU1: no hay pruebas de rendimiento. La prueba `tiempo agotado` verifica solo el error 504 del límite de 15 s.
+- Compatibilidad con el WordPress real de TRAINING y sus plugins.
+- Comportamiento con varias instancias: cuota, colas y deduplicación viven en memoria.
+- Que el contenido del catálogo sea válido: no hay una prueba automática que revise su estructura (tipos, formato de fechas, identificadores únicos).
+## 6. Pruebas pendientes
+ 
+| Pendiente | Tipo | Motivo |
+| --- | --- | --- |
+| Actualizar `demo-responder.test.js`, los alias del simulador y los E2E al catálogo de 31 cursos | Unitarias y E2E | Hoy 9 pruebas fallan con el catálogo real |
+| Validar la estructura de `catalogo_cursos.json` (campos, tipos, fechas `AAAA-MM-DD`, ids únicos) | Propiedades | El catálogo real tiene muchos valores `null` y ninguna prueba los controla |
+| Medir la respuesta de `/chat` | Performance | Criterio de ≤ 5 s de HU1 sin comprobar |
+| Comparar respuestas de Gemini real con respuestas esperadas del catálogo | Golden | Hoy ninguna prueba detecta una respuesta incorrecta del modelo |
+| Segunda prueba para el servicio del frontend y para el panel móvil | Integración y E2E | Cumplir la regla de dos pruebas por funcionalidad |
+| Probar WhatsApp con Meta real | E2E | Pendiente hasta lograr la conexión |
+ 
+## 7. Relación con las pruebas manuales
+ 
+Las pruebas automáticas no reemplazan a las manuales. El repositorio incluye una matriz de 56 casos manuales del catálogo (`docs/casos-prueba-catalogo.md`), diseñada pero sin ejecución registrada, y las pruebas de usabilidad cubren la parte humana: si un aspirante entiende el chat y logra su objetivo.
 
 # Protocolo de pruebas de usabilidad
 Protocolo para evaluar con usuarios reales el widget web del asistente, siguiendo el enfoque HDD de la clase: hipótesis → tareas → preguntas → criterios medibles. Es una prueba moderada, presencial, de unos 35 minutos por participante. Reemplazar \[CURSO\] por un curso del catálogo real de TRAINING.
