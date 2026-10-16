@@ -107,11 +107,153 @@ Hoja de registro, una fila por participante y tarea:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1 |  |  |  |  |  |  |  |  |  |  |
 
-## Fuentes
-
-- Universidad EAFIT, diapositivas Semana 11: Pruebas automatizadas y Pruebas de usabilidad, 2026-2 (estructura HDD, tareas, preguntas, criterios).
-- Wiki del proyecto, páginas Sprint 0 y Sprint 1 Planning Detallado, editadas el 5 de agosto de 2026: https://github.com/rodri0325/Asistente-IA\_Training\_corporation-/wiki
-- ISO 9241-11 y Noreña et al. (2024), tal como se citan en las diapositivas; no consulté los originales.
-
 
 # Desarrollo MVP V2
+## 1. Resumen
+ 
+| Objetivo del sprint | Estado | Dónde está |
+| --- | --- | --- |
+| Plugin PHP para conectar el widget con el WordPress de TRAINING | Hecho y probado en local; **no desplegado** en el sitio de TRAINING según la documentación del repo | `wordpress-plugin/`, `widget/`, `backend/chat-access.js` |
+| Catálogo real de TRAINING (tomado de su página web) | Hecho en el archivo, **sin commit**; con datos incompletos (ver sección 3) | `backend/data/catalogo_cursos.json` |
+| Conexión con SharePoint | **Movida al Sprint 3** (acordado con el PO); no hay código de SharePoint en el repo | — |
+| Chat de WhatsApp con Meta for Developers | Código y guía hechos; **no se pudo conectar** por la autenticación de empresa que pidió Meta | `backend/whatsapp.js`, `docs/whatsapp-meta.md` |
+ 
+Commits del sprint: `f7c330d` (integrar WordPress y WhatsApp), `1b34311` (presentación y consultas de WordPress) y `c5275b7` (guía de instalación). El cambio del catálogo está en el árbol de trabajo, sin commit.
+ 
+## 2. Plugin de WordPress (PHP) y conexión del widget
+ 
+### Qué hace
+ 
+El plugin **TRAINING Asistente IA** (versión 0.2.0) muestra la burbuja de chat en las páginas públicas de un WordPress y la conecta con el backend Node.js del proyecto. El plugin solo sirve el widget; el navegador envía las preguntas directamente al backend, que consulta Gemini y el catálogo.
+ 
+Requisitos declarados: WordPress 6.3 o superior y PHP 7.4 o superior.
+ 
+### Piezas
+ 
+| Pieza | Función |
+| --- | --- |
+| `wordpress-plugin/training-asistente-ia.php` | Plugin principal: página de ajustes y carga del widget |
+| `wordpress-plugin/uninstall.php` | Borra solo la configuración del plugin al desinstalarlo |
+| `wordpress-plugin/readme.txt` | Instrucciones de instalación y preguntas frecuentes |
+| `widget/embed.js`, `widget.html`, `widget.css` | Widget empaquetable; usa Shadow DOM para aislarse de los estilos del tema |
+| `scripts/build-widget.js` | Compila el widget a un único `training-chat.js` con esbuild |
+| `scripts/package-wordpress.js` | Genera `build/training-asistente-ia.zip` (4 archivos) |
+| `backend/chat-access.js` | Autoriza orígenes (CORS) y limita las consultas a `/chat` |
+ 
+### Comportamiento del plugin
+ 
+- Agrega **Ajustes → Asistente TRAINING**, con dos opciones: activar la burbuja y la URL base del backend (sin `/chat`).
+- El chat permanece oculto hasta guardar una URL válida y marcar la casilla de activación.
+- Valida la URL: exige HTTPS; HTTP solo se admite para `localhost`, `127.0.0.1` o `[::1]`; rechaza usuario, contraseña, parámetros y fragmentos. Si la URL es inválida, deshabilita el widget y muestra un error.
+- Carga el script con `defer` en el pie de página y le pasa la URL mediante `window.TrainingChatConfig`.
+- Muestra en el panel el origen del sitio que debe añadirse a `ALLOWED_ORIGINS` en el backend.
+- Las claves de Gemini y Meta no se guardan en el plugin ni en el JavaScript del navegador.
+### Cambios en el backend para soportar el widget
+ 
+- `backend/chat-access.js` (nuevo): valida el origen de cada solicitud contra `ALLOWED_ORIGINS`, responde las solicitudes previas (OPTIONS) y limita `/chat` a 30 preguntas por minuto por IP, en memoria.
+- `backend/asistente.js` (nuevo): servicio de Gemini compartido por el chat web y WhatsApp.
+- `backend/app.js`: conecta `/chat`, `/webhook` y los archivos estáticos.
+### Demostración local
+ 
+Se creó una demo de WordPress que no requiere instalar PHP, WordPress ni base de datos: `INICIAR-WORDPRESS.cmd` o `npm run wordpress:demo` levantan WordPress 6.8.3 con PHP 8.3 y SQLite (WordPress Playground), activan el plugin y cargan un tema de portada (`wordpress-demo-theme/`). Ese tema no forma parte del ZIP del plugin. En modo `--mock` las respuestas son simuladas (`scripts/demo-responder.js`).
+ 
+### Pruebas reportadas
+ 
+Según `docs/verificacion-wordpress.md` (13 de octubre de 2026): 67 pruebas Node, 11 pruebas de navegador con Playwright y Edge, y 54 aserciones en cada versión de PHP (7.4 y 8.3), todas aprobadas. Cubren, entre otras, CORS, HTML malicioso mostrado como texto, aislamiento frente a estilos del tema, vista móvil y apagado/reactivación desde los ajustes.
+ 
+Esas cifras corresponden al catálogo anterior de 14 cursos. Con el catálogo nuevo cambian (sección 6).
+ 
+## 3. Catálogo real de TRAINING
+ 
+### Qué cambió
+ 
+`backend/data/catalogo_cursos.json` pasó de **14 cursos simulados a 31 cursos** de TRAINING. Se añadieron los campos `categoria`, `duracion_horas` y `notas`.
+ 
+| Categoría | Cursos |
+| --- | --- |
+| Seguridad y Salud en el Trabajo | 6 |
+| Fundamentos de las normas ISO | 4 |
+| Desarrollo de Competencias | 4 |
+| Gestión de Activos | 4 |
+| Gestión Ambiental | 3 |
+| Regulatorio para el Sector Eléctrico | 3 |
+| Verificación y Mejora | 3 |
+| Diplomados | 2 |
+| Emergencias | 2 |
+ 
+Modalidades: 20 cursos presencial y virtual, 9 solo presencial y 2 solo virtual.
+ 
+### Qué datos tiene cada curso
+ 
+| Campo | Cursos con dato (de 31) |
+| --- | --- |
+| Nombre y categoría | 31 |
+| Modalidades | 31 |
+| Duración en horas | 31 |
+| Precio | **1** (Diplomado en Sostenibilidad, 1.390.000 COP más IVA) |
+| Fechas de inicio | **0** |
+| Requisitos | **1** (el mismo diplomado: «Ninguno») |
+| Duración en semanas | **0** |
+ 
+El diplomado de Sostenibilidad indica en sus notas que el brochure habla de una cohorte de 2025 y que no se confirmó una fecha vigente. El de Gestión de Activos anota que el precio y las fechas no aparecen en la imagen de origen.
+ 
+### Fuente
+ 
+El equipo indica que el catálogo se tomó de la página web de TRAINING. El repositorio no registra la fuente ni la fecha de extracción; las notas de dos cursos mencionan un brochure y una imagen. Conviene dejar la fuente y la fecha por escrito y validarlas con el PO.
+ 
+### Cómo se actualiza
+ 
+Sigue siendo un archivo JSON estático: se edita y se reinicia el servicio. No hay actualización automática; esa era la función prevista para SharePoint (sección 4).
+ 
+## 4. SharePoint pasa al Sprint 3
+ 
+Se acordó con el PO mover la conexión con SharePoint al Sprint 3. En el repositorio no hay código ni configuración de SharePoint: la documentación solo lo menciona como fuera de alcance («SharePoint automático y OCR quedan para después»). Hasta entonces, el catálogo se mantiene a mano.
+ 
+Antes de empezar en el Sprint 3 hay que definir qué se leerá de SharePoint (por ejemplo, el catálogo o documentos de cursos), quién da los permisos y cómo se reemplazará el JSON actual.
+ 
+## 5. WhatsApp con Meta for Developers
+ 
+### Qué se hizo
+ 
+- `backend/whatsapp.js`: webhook de la WhatsApp Cloud API. `GET /webhook` verifica la conexión con Meta; `POST /webhook` valida la firma HMAC con el secreto de la app, responde de inmediato y procesa los mensajes en segundo plano.
+- Control de duplicados, cola por remitente, límite de 100 mensajes pendientes y respuestas de hasta 4096 caracteres.
+- Mensajes que no son de texto reciben una orientación sin consultar a la IA.
+- Comparte con el chat web el servicio de Gemini y el catálogo.
+- Guía paso a paso en `docs/whatsapp-meta.md` y variables en `.env.example`.
+- 22 pruebas con Meta y Gemini simulados.
+### Qué no se logró
+ 
+**No se pudo conectar con Meta.** Según el equipo, la cuenta de Meta for Developers pidió autenticaciones de empresa que no fue posible completar. Por eso no hay app de Meta creada, ni credenciales reales, ni mensajes enviados a un teléfono. En el archivo `.env` del zip, las variables de WhatsApp tienen valores de relleno de 1 carácter. La propia documentación del repo marca la demo de extremo a extremo como **pendiente**.
+ 
+El código está probado solo contra respuestas simuladas, así que no acredita que la integración funcione con Meta real.
+ 
+### Para decidir
+ 
+Si WhatsApp se retoma en el Sprint 3, hay que confirmar con el PO si TRAINING puede completar la verificación de empresa que pide Meta. Esa verificación debe consultarse en el panel de Meta; este documento no la describe porque no consta en el repositorio.
+ 
+## 6. Estado de las pruebas con el catálogo nuevo
+ 
+Ejecuté las 67 pruebas Node del repositorio:
+ 
+| Catálogo | Resultado |
+| --- | --- |
+| 14 cursos simulados (último commit) | 67 aprobadas, 0 fallidas |
+| 31 cursos reales (árbol de trabajo actual) | 58 aprobadas, **9 fallidas** |
+ 
+Las 9 fallas están en `tests/demo-responder.test.js` y en el simulador de la demo (`scripts/demo-responder.js`). Esas pruebas y los alias del simulador siguen apuntando a los cursos antiguos (Excel, Python, Power BI, etc.). El simulador, además, muestra respuestas como «Duración: null semanas» o «Precio: 0 null» cuando falta un dato. No ejecuté las pruebas de PHP ni las de navegador.
+ 
+Es probable que la portada de la demo también quede vacía, porque `wordpress-demo-theme/functions.php` exige que los tres cursos destacados tengan `duracion_semanas` numérico y ningún curso nuevo lo tiene. Esto lo deduzco del código; no lo probé.
+ 
+## 7. Pendientes y riesgos antes del Sprint 3
+ 
+| Asunto | Detalle |
+| --- | --- |
+| Catálogo sin commit | El cambio está solo en el árbol de trabajo; hay que commitearlo |
+| Datos incompletos | 30 de 31 cursos sin precio, 31 sin fechas de inicio y 30 sin requisitos. Con esto el asistente no puede responder precio, fechas ni requisitos de casi ningún curso |
+| Textos desactualizados | El prompt de `backend/asistente.js` dice «catálogo ficticio de prueba»; `public/index.html` y `public/chat.html` muestran «Datos ficticios»; el panel y el `readme.txt` del plugin dicen que el catálogo es de demostración; el README y `docs/sprint-1.md` siguen hablando de 14 cursos simulados |
+| Pruebas de la demo | Actualizar las 9 pruebas y los alias del simulador al catálogo nuevo |
+| Instrucciones del modelo | El prompt está redactado para fechas y precios; hay que revisarlo para cursos con datos `null` y comprobar con Gemini real que no los invente |
+| Despliegue | El plugin no está instalado en el sitio de TRAINING según la documentación; falta un backend con HTTPS y su origen en `ALLOWED_ORIGINS` |
+| Seguridad | El `.env` incluido en el zip contiene una clave de Gemini con valor real. Está excluido de Git, pero se compartió dentro del archivo: conviene regenerarla y no volver a adjuntar `.env` |
+| SharePoint | Definir alcance y permisos al iniciar el Sprint 3 |
+| WhatsApp | Decidir con el PO si se retoma y qué requiere la verificación de empresa |
