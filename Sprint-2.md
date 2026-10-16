@@ -1,7 +1,6 @@
 # Pruebas Automáticas de Software
 
-# Protocolo de pruebas de usabilidad — Asistente IA Comercial y Académico (TRAINING Corporation)
-
+# Protocolo de pruebas de usabilidad
 Protocolo para evaluar con usuarios reales el widget web del asistente, siguiendo el enfoque HDD de la clase: hipótesis → tareas → preguntas → criterios medibles. Es una prueba moderada, presencial, de unos 35 minutos por participante. Reemplazar \[CURSO\] por un curso del catálogo real de TRAINING.
 
 ## 1. Objetivo
