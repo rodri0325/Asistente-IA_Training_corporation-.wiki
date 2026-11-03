@@ -174,8 +174,8 @@ Criterio del protocolo: validada si cumple todas sus metas; parcialmente validad
 
 ## Conclusiones y limitaciones
 Los 4 participantes completaron las 5 tareas sin ayuda, con tiempos bajos (mediana de 21,5 s en A1–A3) y satisfacción alta (4,75 de 5). A2, A3 y A4 quedan validadas, A5 queda validada con una observación (H3) y A1 parcialmente, por el tiempo de respuesta del bot, que superó 5 s en 2 de 28 interacciones.
-# Manual de Usuario
+# 8. Manual de Usuario
 
-# Despliegue de la Aplicación
+# 9. Despliegue de la Aplicación
 
-# Desarrollo Producto Final
+# 10.Desarrollo Producto Final
