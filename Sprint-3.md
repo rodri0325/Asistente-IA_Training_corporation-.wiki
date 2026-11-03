@@ -1,5 +1,89 @@
 # Caso de negocio
-
+# 4. Finanzas
+ 
+> **Alcance:** estimación académica para integrar un widget de asistente virtual en la página web existente de TRAINING. Se asume que la empresa ya cuenta con página y servidor, y que proporcionará el catálogo institucional. Las cifras son supuestos en COP, no cotizaciones. La integración con WhatsApp no está incluida.
+ 
+## Presupuesto Pre-Operación
+ 
+La estimación contempla únicamente el trabajo necesario para adaptar el widget, conectarlo con el servicio de inteligencia artificial, integrarlo en la web existente, cargar y validar el catálogo, y probarlo. Se estiman **entre 37 y 40 horas de trabajo** en total; no se presupuesta crear una página web nueva ni comprar equipos o contratar un servidor adicional.
+ 
+| Rubro | Unidad | Costo unitario (COP) | Cantidad | Subtotal (COP) |
+|---|---:|---:|---:|---:|
+| **PERSONAL** | | | | |
+| Revisión de requisitos y coordinación | Hora | $25.000 | 3 | $75.000 |
+| Diseño y adaptación visual del widget | Hora | $25.000 | 3 | $75.000 |
+| Desarrollo y conexión del widget con el asistente | Hora | $35.000 | 15–18 | $525.000–$630.000 |
+| Integración con la página y servidor existentes | Hora | $35.000 | 5 | $175.000 |
+| Pruebas funcionales y correcciones | Hora | $25.000 | 5 | $125.000 |
+| Documentación y entrega | Hora | $20.000 | 2 | $40.000 |
+| Carga y validación del catálogo de 84 cursos | Hora | $25.000 | 4 | $100.000 |
+| **Subtotal personal (37–40 horas)** | | | | **$1.115.000–$1.220.000** |
+| **EQUIPOS** | | | | |
+| Uso de computador y dispositivo existentes | Equipo existente | $0 | 1 | $0 |
+| **Subtotal equipos** | | | | **$0** |
+| **LICENCIAS Y SERVICIOS** | | | | |
+| Saldo máximo para pruebas del servicio de inteligencia artificial | Monto único | $70.000 | 1 | $70.000 |
+| **Subtotal licencias y servicios** | | | | **$70.000** |
+| **TRANSPORTE** | | | | |
+| Reuniones y validaciones remotas | No aplica | $0 | 1 | $0 |
+| **REGISTRO DE PROPIEDAD INTELECTUAL** | | | | |
+| Registro no contemplado para el MVP | No aplica | $0 | 1 | $0 |
+| **PUBLICIDAD** | | | | |
+| Difusión en los canales y página existentes del cliente | No aplica | $0 | 1 | $0 |
+| **TOTAL ANTES DE IMPREVISTOS** | | | | **$1.185.000–$1.290.000** |
+| Reserva para imprevistos (10 %) | Porcentaje | Según subtotal | 10 % | $118.500–$129.000 |
+| **TOTAL PRE-OPERACIÓN ESTIMADO** | | | | **$1.303.500–$1.419.000** |
+ 
+### Recursos existentes y aporte del cliente
+ 
+- **Página, servidor, dominio y equipos:** se consideran recursos existentes de TRAINING; por eso no se incluye su compra ni un nuevo alojamiento en esta estimación. El rubro de equipos queda en $0 bajo el supuesto de que el equipo de trabajo ya dispone de computador y conexión. Se debe confirmar con el responsable técnico que el servidor tenga capacidad y permita instalar el widget y el backend; si requiere ampliación, su costo no está incluido.
+- **Catálogo de cursos:** la carga y validación consiste en revisar que la información existente (por ejemplo, nombre, categoría, precio, fechas, modalidad y requisitos) esté completa y ordenada para que el asistente pueda consultarla. No significa entrenar el modelo de IA ni crear cursos o redactar su contenido desde cero. Se presupuesta como una actividad única de 4 horas, no como un cobro por curso, suponiendo que TRAINING entregue el catálogo oficial en un archivo estructurado. Si los datos requieren investigación, corrección extensa o transcripción manual, se debe revisar esta estimación.
+- **Cantidad de cursos:** el catálogo disponible en el repositorio contiene **84 cursos**; esta partida usa esa cantidad como referencia. TRAINING debe confirmar que corresponde a su catálogo vigente; si son 85, se actualiza la cantidad, aunque el esfuerzo previsto no cambia significativamente si los datos están estructurados.
+- **Pruebas de inteligencia artificial:** se fija un tope de **$70.000 COP** para pruebas iniciales; es una provisión, no una tarifa confirmada. El consumo real depende del proveedor, modelo y volumen de consultas. Si el servicio puede probarse con una cuenta o cuota existente del cliente, este gasto podría ser menor o no generarse.
+- **Transporte:** se estima en **$0** porque las reuniones y validaciones se realizarían de forma remota. Si se requieren visitas presenciales, se debe agregar el costo de desplazamiento.
+- **Propiedad intelectual:** se estima en **$0** porque el presupuesto no contempla un trámite de registro. La titularidad, licencias y autorización para integrar el widget deben acordarse con TRAINING; cualquier asesoría o registro formal tendría un costo adicional por cotizar.
+- **Publicidad:** se estima en **$0** porque el widget se incorporaría a la página existente y se supone que TRAINING lo dará a conocer por sus canales actuales, sin una campaña pagada.
+## Presupuesto de la Operación
+ 
+Se estima el costo incremental de mantener el widget en funcionamiento en la página web existente. Los costos del servidor y el dominio se consideran cubiertos por la infraestructura actual; si requieren ampliación o generan cobros adicionales, se deben agregar al presupuesto.
+ 
+### Costos Fijos
+ 
+| Rubro | Cálculo de referencia | Valor mensual (COP) |
+|---|---|---:|
+| Mantenimiento técnico básico | 2 horas × $35.000 | $70.000 |
+| Servidor, dominio y conectividad | Infraestructura actual; sin costo incremental supuesto | $0 |
+| **TOTAL COSTOS FIJOS MENSUALES ESTIMADOS** | | **$70.000** |
+ 
+### Costos Variables
+ 
+| Rubro | Unidad | Valor estimado (COP) |
+|---|---|---:|
+| Gemini 3.6 Flash: entrada, por millón de tokens | Tarifa oficial desde el 1 de enero de 2027: USD $1,50; conversión supuesta de $4.000 COP/USD | $6.000 |
+| Gemini 3.6 Flash: salida, por millón de tokens | Tarifa oficial desde el 1 de enero de 2027: USD $7,50; conversión supuesta de $4.000 COP/USD | $30.000 |
+| **Supuesto de consumo por solicitud enviada a Gemini** | **12.000 tokens de entrada + 250 tokens de salida** | **≈ $80** |
+ 
+#### Escenarios mensuales de consumo de IA
+ 
+| Solicitudes procesadas por Gemini al mes | Costo variable estimado de IA (COP/mes) | Total mensual con mantenimiento fijo (COP) |
+|---:|---:|---:|
+| 500 | $40.000 | $110.000 |
+| 1.000 | $80.000 | $150.000 |
+| 2.000 | $160.000 | $230.000 |
+ 
+La estimación usa las tarifas pagas publicadas para Gemini 3.6 Flash, que desde el **1 de enero de 2027** son USD $1,50 por millón de tokens de entrada y USD $7,50 por millón de tokens de salida. Se asume una tasa de cambio de **$4.000 COP/USD**, un promedio de **12.000 tokens de entrada** por solicitud y **250 tokens de salida**. Con esos supuestos, el costo es aproximadamente **$80 COP por solicitud enviada a Gemini**. No se cuenta con una medición real de tokens por interacción; el consumo efectivo puede variar según la conversación.
+ 
+El número de solicitudes facturables a Gemini no equivale necesariamente al total de mensajes de visitantes: algunas consultas frecuentes sobre categorías o datos del catálogo se responden directamente desde el backend, sin llamar al modelo. Para una proyección conservadora se presupuestan todas las solicitudes del escenario como procesadas por Gemini. La cuota gratuita, si aplica a la cuenta, podría reducir el cobro, pero no se descuenta de esta estimación.
+ 
+### Supuestos y límites
+ 
+- No se incluye WhatsApp: el cliente indicó que no se integrará por ahora.
+- No se incluyen CRM, pagos en línea, atención humana continua ni ampliaciones de infraestructura.
+- Las 37–40 horas incluyen de 15 a 18 horas para desarrollar y conectar el widget, además de 4 horas para cargar y validar el catálogo de referencia. Es una estimación para integrar un widget sencillo en la página existente; cambios adicionales de alcance podrían aumentar el tiempo.
+- Los costos del servidor y del servicio de inteligencia artificial deben confirmarse con el responsable técnico y el proveedor, respectivamente.
+- Las tarifas de Gemini deben volver a verificarse al contratar el servicio; están sujetas a cambios y la conversión a COP es solo una referencia presupuestaria. Consultar [precios oficiales de Gemini API](https://ai.google.dev/gemini-api/docs/pricing) y [documentación del modelo Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash).
+- El sistema envía el catálogo completo como parte del contexto de cada solicitud a Gemini. La estimación de tokens es aproximada; antes de fijar el presupuesto definitivo conviene medir el consumo real reportado por la API en pruebas.
+# 5. Riesgos
 # Resultados de las pruebas de usabilidad
 
 ## Ejecución
