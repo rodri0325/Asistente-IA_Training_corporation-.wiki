@@ -84,7 +84,9 @@ El número de solicitudes facturables a Gemini no equivale necesariamente al tot
 - Las tarifas de Gemini deben volver a verificarse al contratar el servicio; están sujetas a cambios y la conversión a COP es solo una referencia presupuestaria. Consultar [precios oficiales de Gemini API](https://ai.google.dev/gemini-api/docs/pricing) y [documentación del modelo Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash).
 - El sistema envía el catálogo completo como parte del contexto de cada solicitud a Gemini. La estimación de tokens es aproximada; antes de fijar el presupuesto definitivo conviene medir el consumo real reportado por la API en pruebas.
 # 5. Riesgos
-# Resultados de las pruebas de usabilidad
+# 6. Documentacion
+
+# 7. Resultados de las pruebas de usabilidad
 
 ## Ejecución
 | Aspecto | Detalle |
