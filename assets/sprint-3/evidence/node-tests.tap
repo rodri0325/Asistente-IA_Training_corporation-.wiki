@@ -1,0 +1,431 @@
+TAP version 13
+# Subtest: El sitio autorizado recibe respuesta y CORS exacto con origen normalizado
+ok 1 - El sitio autorizado recibe respuesta y CORS exacto con origen normalizado
+  ---
+  duration_ms: 240.7571
+  type: 'test'
+  ...
+# Subtest: La web del backend y las herramientas sin Origin siguen funcionando
+ok 2 - La web del backend y las herramientas sin Origin siguen funcionando
+  ---
+  duration_ms: 25.713
+  type: 'test'
+  ...
+# Subtest: Orígenes ajenos, null o inválidos se rechazan antes de leer JSON o llamar a Gemini
+ok 3 - Orígenes ajenos, null o inválidos se rechazan antes de leer JSON o llamar a Gemini
+  ---
+  duration_ms: 36.0542
+  type: 'test'
+  ...
+# Subtest: OPTIONS permite POST con Content-Type y no consume cuota
+ok 4 - OPTIONS permite POST con Content-Type y no consume cuota
+  ---
+  duration_ms: 16.1697
+  type: 'test'
+  ...
+# Subtest: Rechaza preflight de otros orígenes, métodos o cabeceras y métodos de chat ajenos
+ok 5 - Rechaza preflight de otros orígenes, métodos o cabeceras y métodos de chat ajenos
+  ---
+  duration_ms: 10.2278
+  type: 'test'
+  ...
+# Subtest: La cuota usa la IP real y se reinicia al terminar la ventana
+ok 6 - La cuota usa la IP real y se reinicia al terminar la ventana
+  ---
+  duration_ms: 17.7265
+  type: 'test'
+  ...
+# Subtest: Los orígenes rechazados no consumen cuota de preguntas
+ok 7 - Los orígenes rechazados no consumen cuota de preguntas
+  ---
+  duration_ms: 11.8868
+  type: 'test'
+  ...
+# Subtest: El webhook conserva su cuerpo firmado y no recibe CORS ni cuota de chat
+ok 8 - El webhook conserva su cuerpo firmado y no recibe CORS ni cuota de chat
+  ---
+  duration_ms: 15.998
+  type: 'test'
+  ...
+# Subtest: Rechaza una configuración de orígenes o límites ambigua al iniciar
+ok 9 - Rechaza una configuración de orígenes o límites ambigua al iniciar
+  ---
+  duration_ms: 1.7297
+  type: 'test'
+  ...
+# Subtest: El registro de IP tiene capacidad acotada y recupera espacio tras expirar
+ok 10 - El registro de IP tiene capacidad acotada y recupera espacio tras expirar
+  ---
+  duration_ms: 0.5469
+  type: 'test'
+  ...
+# Subtest: HU1-HU4: contrato HTTP e integración con Gemini simulado
+    # Subtest: ¿Cuánto cuesta Excel Avanzado?
+    ok 1 - ¿Cuánto cuesta Excel Avanzado?
+      ---
+      duration_ms: 228.4846
+      type: 'test'
+      ...
+    # Subtest: ¿Cuándo empieza Excel Avanzado?
+    ok 2 - ¿Cuándo empieza Excel Avanzado?
+      ---
+      duration_ms: 18.4498
+      type: 'test'
+      ...
+    # Subtest: ¿Qué necesito para Excel Avanzado?
+    ok 3 - ¿Qué necesito para Excel Avanzado?
+      ---
+      duration_ms: 13.3188
+      type: 'test'
+      ...
+    # Subtest: ¿Excel Avanzado es virtual o presencial?
+    ok 4 - ¿Excel Avanzado es virtual o presencial?
+      ---
+      duration_ms: 13.9483
+      type: 'test'
+      ...
+    # Subtest: ¿Tienen un curso de Medicina?
+    ok 5 - ¿Tienen un curso de Medicina?
+      ---
+      duration_ms: 17.3707
+      type: 'test'
+      ...
+    1..5
+ok 11 - HU1-HU4: contrato HTTP e integración con Gemini simulado
+  ---
+  duration_ms: 294.8142
+  type: 'test'
+  ...
+# Subtest: Normaliza la clave y el nombre del modelo antes de llamar a Gemini
+ok 12 - Normaliza la clave y el nombre del modelo antes de llamar a Gemini
+  ---
+  duration_ms: 10.0236
+  type: 'test'
+  ...
+# Subtest: Rechaza mensajes vacíos, tipos incorrectos y exceso de longitud antes de llamar a Gemini
+ok 13 - Rechaza mensajes vacíos, tipos incorrectos y exceso de longitud antes de llamar a Gemini
+  ---
+  duration_ms: 20.9451
+  type: 'test'
+  ...
+# Subtest: Responde el precio del curso identificado sin pedir datos personales ni llamar a Gemini
+ok 14 - Responde el precio del curso identificado sin pedir datos personales ni llamar a Gemini
+  ---
+  duration_ms: 16.2252
+  type: 'test'
+  ...
+# Subtest: Resuelve una pregunta de seguimiento con el curso del mensaje previo del usuario
+ok 15 - Resuelve una pregunta de seguimiento con el curso del mensaje previo del usuario
+  ---
+  duration_ms: 10.0289
+  type: 'test'
+  ...
+# Subtest: Marca las solicitudes de inscripción directas y las preguntas sobre cómo inscribirse
+ok 16 - Marca las solicitudes de inscripción directas y las preguntas sobre cómo inscribirse
+  ---
+  duration_ms: 21.209
+  type: 'test'
+  ...
+# Subtest: Marca la falta de información para ofrecer contacto con un asesor por WhatsApp
+ok 17 - Marca la falta de información para ofrecer contacto con un asesor por WhatsApp
+  ---
+  duration_ms: 7.5036
+  type: 'test'
+  ...
+# Subtest: No muestra WhatsApp para respuestas rutinarias ni confunde matrícula con otra palabra
+ok 18 - No muestra WhatsApp para respuestas rutinarias ni confunde matrícula con otra palabra
+  ---
+  duration_ms: 8.3274
+  type: 'test'
+  ...
+# Subtest: Envía preguntas de fechas e información completa del curso a Gemini
+    # Subtest: ¿Cuáles son las próximas fechas de Trabajo Seguro en Alturas?
+    ok 1 - ¿Cuáles son las próximas fechas de Trabajo Seguro en Alturas?
+      ---
+      duration_ms: 6.5326
+      type: 'test'
+      ...
+    # Subtest: Dame información de Trabajo Seguro en Alturas.
+    ok 2 - Dame información de Trabajo Seguro en Alturas.
+      ---
+      duration_ms: 9.5626
+      type: 'test'
+      ...
+    1..2
+ok 19 - Envía preguntas de fechas e información completa del curso a Gemini
+  ---
+  duration_ms: 17.7549
+  type: 'test'
+  ...
+# Subtest: Envía historial validado a Gemini como contexto y rechaza historial malformado
+ok 20 - Envía historial validado a Gemini como contexto y rechaza historial malformado
+  ---
+  duration_ms: 13.2181
+  type: 'test'
+  ...
+# Subtest: Controla JSON malformado, tipo de contenido y tamaño del cuerpo
+ok 21 - Controla JSON malformado, tipo de contenido y tamaño del cuerpo
+  ---
+  duration_ms: 7.4794
+  type: 'test'
+  ...
+# Subtest: Sin clave devuelve un error explícito y no intenta la API
+ok 22 - Sin clave devuelve un error explícito y no intenta la API
+  ---
+  duration_ms: 4.6976
+  type: 'test'
+  ...
+# Gemini respondió con HTTP 429.
+# Subtest: Fallos del proveedor se traducen a errores seguros
+    # Subtest: cuota
+    ok 1 - cuota
+      ---
+      duration_ms: 8.7996
+      type: 'test'
+      ...
+# Gemini respondió con HTTP 503.
+    # Subtest: proveedor no disponible
+    ok 2 - proveedor no disponible
+      ---
+      duration_ms: 10.4373
+      type: 'test'
+      ...
+# Gemini respondió con HTTP 403.
+    # Subtest: clave rechazada
+    ok 3 - clave rechazada
+      ---
+      duration_ms: 15.1529
+      type: 'test'
+      ...
+# Gemini respondió con HTTP 500.
+    # Subtest: servidor caído
+    ok 4 - servidor caído
+      ---
+      duration_ms: 7.6321
+      type: 'test'
+      ...
+    # Subtest: red
+    ok 5 - red
+      ---
+      duration_ms: 6.9814
+      type: 'test'
+      ...
+    # Subtest: tiempo agotado
+    ok 6 - tiempo agotado
+      ---
+      duration_ms: 5.655
+      type: 'test'
+      ...
+    # Subtest: JSON inesperado
+    ok 7 - JSON inesperado
+      ---
+      duration_ms: 5.176
+      type: 'test'
+      ...
+    # Subtest: sin candidatos
+    ok 8 - sin candidatos
+      ---
+      duration_ms: 7.2211
+      type: 'test'
+      ...
+    # Subtest: sin texto
+    ok 9 - sin texto
+      ---
+      duration_ms: 4.7558
+      type: 'test'
+      ...
+    # Subtest: bloqueada
+    ok 10 - bloqueada
+      ---
+      duration_ms: 5.1726
+      type: 'test'
+      ...
+    # Subtest: incompleta
+    ok 11 - incompleta
+      ---
+      duration_ms: 4.719
+      type: 'test'
+      ...
+    1..11
+ok 23 - Fallos del proveedor se traducen a errores seguros
+  ---
+  duration_ms: 83.7496
+  type: 'test'
+  ...
+# Subtest: Une partes de texto y excluye pensamientos del proveedor
+ok 24 - Une partes de texto y excluye pensamientos del proveedor
+  ---
+  duration_ms: 6.3889
+  type: 'test'
+  ...
+# Subtest: La consulta no se inserta en las instrucciones de sistema
+ok 25 - La consulta no se inserta en las instrucciones de sistema
+  ---
+  duration_ms: 5.379
+  type: 'test'
+  ...
+# Subtest: Las instrucciones priorizan categorías y limitan cursos a la categoría solicitada
+ok 26 - Las instrucciones priorizan categorías y limitan cursos a la categoría solicitada
+  ---
+  duration_ms: 5.3679
+  type: 'test'
+  ...
+# Subtest: Encuentra los cursos de Trabajo altura usando el nombre corto de la categoría
+ok 27 - Encuentra los cursos de Trabajo altura usando el nombre corto de la categoría
+  ---
+  duration_ms: 6.5297
+  type: 'test'
+  ...
+# Subtest: El backend no sirve archivos públicos ni expone archivos privados
+ok 28 - El backend no sirve archivos públicos ni expone archivos privados
+  ---
+  duration_ms: 11.3631
+  type: 'test'
+  ...
+# Subtest: Meta verifica el webhook mediante token y devuelve el challenge como texto
+ok 29 - Meta verifica el webhook mediante token y devuelve el challenge como texto
+  ---
+  duration_ms: 123.5274
+  type: 'test'
+  ...
+# Subtest: Configuración ausente impide verificar o recibir eventos sin autenticar
+ok 30 - Configuración ausente impide verificar o recibir eventos sin autenticar
+  ---
+  duration_ms: 32.8264
+  type: 'test'
+  ...
+# Subtest: Rechaza firma ausente, inválida, de longitud incorrecta o de otro cuerpo
+ok 31 - Rechaza firma ausente, inválida, de longitud incorrecta o de otro cuerpo
+  ---
+  duration_ms: 20.3897
+  type: 'test'
+  ...
+# Subtest: Valida tipo, JSON y límite del cuerpo antes de procesar mensajes
+ok 32 - Valida tipo, JSON y límite del cuerpo antes de procesar mensajes
+  ---
+  duration_ms: 13.983
+  type: 'test'
+  ...
+# Subtest: La firma cubre los bytes originales y el texto recorre Gemini y WhatsApp
+ok 33 - La firma cubre los bytes originales y el texto recorre Gemini y WhatsApp
+  ---
+  duration_ms: 26.958
+  type: 'test'
+  ...
+# Subtest: Acusa recibo antes de que Gemini termine y deduplica mientras está pendiente
+ok 34 - Acusa recibo antes de que Gemini termine y deduplica mientras está pendiente
+  ---
+  duration_ms: 38.7914
+  type: 'test'
+  ...
+# Subtest: Procesa todos los entries, changes y mensajes manteniendo orden por remitente
+ok 35 - Procesa todos los entries, changes y mensajes manteniendo orden por remitente
+  ---
+  duration_ms: 26.2925
+  type: 'test'
+  ...
+# Subtest: Un remitente pendiente no bloquea las respuestas a otro usuario
+ok 36 - Un remitente pendiente no bloquea las respuestas a otro usuario
+  ---
+  duration_ms: 26.1043
+  type: 'test'
+  ...
+# Subtest: Ignora estados, otros números y lotes sin mensajes válidos
+ok 37 - Ignora estados, otros números y lotes sin mensajes válidos
+  ---
+  duration_ms: 17.0581
+  type: 'test'
+  ...
+# Subtest: Registra únicamente códigos enteros de entrega fallida sin responder ni revelar datos sensibles
+ok 38 - Registra únicamente códigos enteros de entrega fallida sin responder ni revelar datos sensibles
+  ---
+  duration_ms: 11.1544
+  type: 'test'
+  ...
+# Subtest: Un lote con elementos malformados conserva sus mensajes válidos
+ok 39 - Un lote con elementos malformados conserva sus mensajes válidos
+  ---
+  duration_ms: 9.1273
+  type: 'test'
+  ...
+# Subtest: Audio, texto vacío y texto demasiado largo reciben orientación sin consultar Gemini
+ok 40 - Audio, texto vacío y texto demasiado largo reciben orientación sin consultar Gemini
+  ---
+  duration_ms: 7.0365
+  type: 'test'
+  ...
+# Gemini respondió con HTTP 429.
+# Subtest: Fallos de Gemini envían una respuesta segura sin detalles del proveedor
+    # Subtest: cuota
+    ok 1 - cuota
+      ---
+      duration_ms: 11.8304
+      type: 'test'
+      ...
+    # Subtest: red
+    ok 2 - red
+      ---
+      duration_ms: 7.3065
+      type: 'test'
+      ...
+    # Subtest: respuesta inválida
+    ok 3 - respuesta inválida
+      ---
+      duration_ms: 6.7026
+      type: 'test'
+      ...
+    1..3
+ok 41 - Fallos de Gemini envían una respuesta segura sin detalles del proveedor
+  ---
+  duration_ms: 26.6579
+  type: 'test'
+  ...
+# WhatsApp: envío rechazado (HTTP 401).
+# Subtest: Un fallo de envío de Meta se contiene y permite procesar el siguiente mensaje
+    # Subtest: rechazo HTTP
+    ok 1 - rechazo HTTP
+      ---
+      duration_ms: 9.2875
+      type: 'test'
+      ...
+# WhatsApp: no se pudo completar el envío; revisa la conexión y la configuración.
+    # Subtest: fallo de red
+    ok 2 - fallo de red
+      ---
+      duration_ms: 9.9137
+      type: 'test'
+      ...
+    1..2
+ok 42 - Un fallo de envío de Meta se contiene y permite procesar el siguiente mensaje
+  ---
+  duration_ms: 19.9053
+  type: 'test'
+  ...
+# Subtest: Abrevia respuestas extensas dentro de 4096 caracteres sin romper los emojis
+ok 43 - Abrevia respuestas extensas dentro de 4096 caracteres sin romper los emojis
+  ---
+  duration_ms: 18.889
+  type: 'test'
+  ...
+# Subtest: Rechaza un lote de 101 mensajes completo y permite reintentar un lote menor
+ok 44 - Rechaza un lote de 101 mensajes completo y permite reintentar un lote menor
+  ---
+  duration_ms: 8.8127
+  type: 'test'
+  ...
+# WhatsApp: no se pudo completar el envío; revisa la conexión y la configuración.
+# Subtest: Un timeout de Meta no reenvía un ID duplicado y permite continuar con IDs nuevos
+ok 45 - Un timeout de Meta no reenvía un ID duplicado y permite continuar con IDs nuevos
+  ---
+  duration_ms: 15.1022
+  type: 'test'
+  ...
+1..45
+# tests 68
+# suites 0
+# pass 68
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 960.1514

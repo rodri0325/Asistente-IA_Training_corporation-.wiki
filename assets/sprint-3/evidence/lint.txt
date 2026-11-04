@@ -1,0 +1,4 @@
+
+> asistente-ia-training@1.0.0 lint
+> eslint backend tests eslint.config.js
+

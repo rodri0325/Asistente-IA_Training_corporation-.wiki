@@ -1,3 +1,5 @@
+> **Actualización documental: 4 de noviembre de 2026.** Versión integrada revisada: `b93830c`. Consulte el [índice de entrega](Sprint-3-Indice), el [backlog actualizado](Backlog-actualizado) y el [informe de cierre técnico](Sprint-3-Informe-de-cierre). La aceptación del PO, el catálogo oficial y la disponibilidad pública siguen pendientes de evidencia. Los registros del equipo se conservan y las aclaraciones de calidad se identifican expresamente.
+
 # Caso de negocio
 # 4. Finanzas
  
@@ -148,11 +150,11 @@ El número de solicitudes facturables a Gemini no equivale necesariamente al tot
   * *Contingencia:* Ajustar directivas en `asistente.js` y actualizar casos de prueba.
   * *Resp:* TL / QA.
 * **R5 (Latencia > 5 s):**
-  * *Mitigación:* Usar modelo rápido (`gemini-3.6-flash`), limitar historial (8 msgs) y timeout de 15 s.
+  * *Mitigación:* Usar modelo rápido (`gemini-3.6-flash`), limitar historial (8 msgs) y timeout de 60 s en el servidor y 70 s en el cliente (no acredita la meta de 5 s).
   * *Contingencia:* Feedback visual ("Escribiendo...") y mensaje amigable en caso de demora.
   * *Resp:* Dev Team.
 * **R6 (Catálogo desactualizado):**
-  * *Mitigación:* Validación formal de los 14 cursos con el Product Owner antes del cierre del Sprint.
+  * *Mitigación:* Validación formal de los 84 cursos con el Product Owner antes del cierre del Sprint.
   * *Contingencia:* Modificar `catalogo_cursos.json` y reiniciar Express sin recompilar el sitio.
   * *Resp:* PO / TL.
 * **R7 (Fuga de credenciales):**
@@ -165,7 +167,14 @@ El número de solicitudes facturables a Gemini no equivale necesariamente al tot
   * *Resp:* Dev Team.
 
 
-# 6. Documentacion
+# 6. Documentación
+
+- [Documentación técnica](Sprint-3-Documentacion-tecnica): arquitectura Nuxt/Vue y Express, lógica del asistente, contratos, configuración y límites.
+- [Pruebas y calidad](Sprint-3-Pruebas-y-calidad): 68 pruebas Node aprobadas, lint y tipos, recorridos locales y casos pendientes de aceptación.
+- [Backlog actualizado](Backlog-actualizado): HU1-HU11 conservadas, capacidades actuales HU12-HU17, defectos y condiciones de cierre.
+- [Informe de cierre técnico](Sprint-3-Informe-de-cierre): resultados, riesgos residuales, viabilidad y decisiones pendientes.
+
+El alcance documentado es el sitio integrado de rodri0325. El plugin WordPress y sus pruebas pertenecen al Sprint 2; no se atribuyen al frontend actual. La estimación financiera de esta página se conserva como información del equipo y debe reconciliarse con el alcance del sitio Nuxt. Las tarifas del proveedor no se verificaron nuevamente en esta actualización.
 
 # 7. Resultados de las pruebas de usabilidad
 
@@ -249,53 +258,60 @@ Criterio del protocolo: validada si cumple todas sus metas; parcialmente validad
 ## Ajustes derivados
 | Hallazgo | Ajuste propuesto | Complejidad | Estado |
 |---|---|---|---|
-| H1 | Aumentar el tamaño del panel del chat (`widget/widget.css`) | Baja | En proceso |
+| H1 | Aumentar el tamaño del panel del chat (`training-main/app/components/ChatWidget.vue`) | Baja | En proceso |
 | H2 | Revisar etiquetas y disposición de las opciones rápidas | [Baja/Media] | En proceso |
 | H3 | Ajustar las instrucciones del modelo (`backend/asistente.js`) para que responda explícitamente que no tiene el dato cuando no está en el catálogo, y verificarlo con Gemini real | Media | En proceso |
 
 ## Conclusiones y limitaciones
-Los 4 participantes completaron las 5 tareas sin ayuda, con tiempos bajos (mediana de 21,5 s en A1–A3) y satisfacción alta (4,75 de 5). A2, A3 y A4 quedan validadas, A5 queda validada con una observación (H3) y A1 parcialmente, por el tiempo de respuesta del bot, que superó 5 s en 2 de 28 interacciones.
+Los 4 participantes completaron las 5 tareas sin ayuda, con tiempos bajos (mediana de 21,5 s en A1–A3) y satisfacción alta (4,75 de 5). A2, A3 y A4 quedan validadas, A5 queda parcialmente validada por el reconocimiento de ausencia en solo 2 de 4 casos (H3) y A1 parcialmente, por el tiempo de respuesta del bot, que superó 5 s en 2 de 28 interacciones.
+### Aclaración de los resultados (4 de noviembre de 2026)
+
+Las 20 tareas figuran como terminadas, pero dos respuestas de A5 no fueron correctas: la columna de dato correcto/ausencia reconocida suma **18 de 20**, y A5 alcanza **2 de 4**. La conclusión se corrigió a parcialmente validada. El resultado de suficiencia 8/8 contradice el dato no registrado de A5; faltan los respaldos individuales de las 28 latencias. Consulte [Usabilidad y hallazgos](Sprint-3-Usabilidad-y-hallazgos). Los recorridos locales de documentación no constituyen nuevos participantes.
+
 # 8. Manual de Usuario
 
+El [manual de usuario](Sprint-3-Manual-de-usuario) explica el chat, consultas de cursos, búsqueda de servicios, selección de cotización, formulario, diplomados, navegación móvil y resolución de dificultades. Incluye capturas reales y una descarga PDF de 12 páginas. La entrega al cliente y la confirmación del enlace público vigente quedan por registrar.
+
 # 9. Despliegue de la Aplicación
+
+El [procedimiento completo de despliegue y operación](Sprint-3-Despliegue-y-operacion) incluye instalación, build, variables privadas, Nginx, systemd, receptor de contacto, comprobaciones externas y reversión. El intento de apertura de la IP el 4 de noviembre agotó el tiempo de conexión; no se acredita disponibilidad actual ni se modificó AWS durante esta revisión.
 
 ## Resumen
 | Aspecto | Detalle |
 |---|---|
 | URL de la aplicación | http://54.91.181.234 |
-| Nube pública | Amazon Web Services (AWS), máquina virtual EC2 t3.micro, región [región] |
+| Nube pública | Amazon Web Services (AWS), máquina virtual EC2 t3.micro, región pendiente de confirmar |
 | Sistema operativo | Ubuntu 26.04 |
 | Tipo de despliegue | Manual |
 | Servidor web | Nginx (proxy inverso) |
-| Código | Clonado con `git clone`; commit desplegado: [hash] |
-| Fecha | [dd/mm/2026] |
+| Código | Clonado con `git clone`; commit desplegado pendiente de evidencia |
+| Fecha | Pendiente de confirmar por el responsable del despliegue |
 
 ## Procedimiento de despliegue
-1. Crear la instancia EC2 (t3.micro, Ubuntu 26.04) con un Security Group que permita SSH (22) y HTTP (80).
-2. Conectarse por SSH e instalar Node.js, npm, Git y Nginx.
-3. Clonar el repositorio: `git clone [URL del repositorio]`
-4. Instalar dependencias y construir: `[comandos]`
-5. Configurar las variables de entorno, incluyendo `ALLOWED_ORIGINS=http://54.91.181.234` y la clave de Gemini (fuera del repositorio).
-6. Iniciar el backend del widget: `npm start`
-7. Iniciar la página web: `NITRO_HOST=127.0.0.1 PORT=3000 node .output/server/index.mjs`
-8. Configurar Nginx: `[archivo y contenido relevante]`; validar con `sudo nginx -t` y recargar con `sudo systemctl reload nginx`.
-9. Verificar el acceso desde internet (sección 4).
+
+1. Confirmar la instancia, región, permisos, responsable y versión que se desplegará.
+2. Seguir [Despliegue y operación](Sprint-3-Despliegue-y-operacion), con comandos de instalación y pruebas, build de Nuxt y servicios persistentes.
+3. Configurar Gemini en el entorno privado de Express y el receptor de contacto en el entorno privado de Nuxt.
+4. Publicar a través de Nginx, comprobar HTTPS y mantener cerrados los puertos internos.
+5. Registrar URL, hash desplegado, fecha, consultas reales, latencias y recepción del formulario desde una red externa.
+
+El procedimiento está documentado; su ejecución y aceptación en nube requieren evidencia del responsable.
 
 ## Seguridad y resiliencia (despliegue manual)
-- Security Group con solo dos puertos abiertos: SSH (22) y HTTP (80).
+- Configuración de demo reportada: SSH (22) y HTTP (80). Confirmar SSH restringido a administradores y HTTPS (443) para la entrega operativa.
 - La página web escucha solo en 127.0.0.1:3000 y se expone únicamente a través de Nginx.
 - CORS restringido a `ALLOWED_ORIGINS`.
 - Cuota de 30 preguntas por minuto por IP.
 - Claves de API fuera del repositorio.
-- Reversión: `git checkout [commit anterior]`, reconstruir y reiniciar los procesos.
-- [Reinicio de procesos tras un fallo: describir cómo, p. ej. PM2 o systemd, o declarar que es manual.]
+- Reversión: volver a una revisión conocida en una carpeta de versión, reconstruir y reiniciar; conservar configuración y cambios sin destruirlos, según la guía.
+- Reinicio propuesto con systemd y `Restart=on-failure`, según la guía enlazada; configuración efectiva en nube pendiente de confirmar.
 - Limitaciones: sin HTTPS ni dominio propio; instancia única.
 
 ## Accesibilidad
 | Prueba | Resultado |
 |---|---|
-| Abrir http://54.91.181.234 desde una red externa | [ ] |
-| Consulta por el chat desde la URL pública | [ ] |
+| Abrir http://54.91.181.234 desde una red externa | Intento del 04/11: tiempo de conexión agotado; revalidación pendiente |
+| Consulta por el chat desde la URL pública | Pendiente; el recorrido local no sustituye esta evidencia |
 
 ## Evidencias
 <img width="1917" height="930" alt="image" src="https://github.com/user-attachments/assets/c61fe5eb-f737-4249-a330-d2a055ac7eab" />
@@ -303,4 +319,8 @@ Los 4 participantes completaron las 5 tareas sin ayuda, con tiempos bajos (media
 <img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/28672bba-ea39-405d-8633-565b859ed6cb" />
 
 
-# 10.Desarrollo Producto Final
+# 10. Desarrollo del producto final
+
+La versión `b93830c` integra el sitio Nuxt con chat Vue, contexto reciente y reglas sobre 84 cursos en 9 categorías. Incluye portafolio buscable, selección de servicios y formulario con receptor configurable. Se verificaron recorridos locales y pruebas automatizadas; no se declaran completas la validación comercial del catálogo ni las conexiones reales de producción.
+
+El [backlog](Backlog-actualizado) registra D01 (historial extenso), D02 (dato fuera del catálogo) y D03 (cabecera del chat en escritorio), además de pruebas y decisiones pendientes. El [informe de cierre](Sprint-3-Informe-de-cierre) establece las condiciones de aceptación. Las actas de planning, seguimiento, review y retrospectiva deben enlazarse cuando el equipo aporte sus evidencias auténticas; no se da por cerrado el sprint por esta actualización documental.

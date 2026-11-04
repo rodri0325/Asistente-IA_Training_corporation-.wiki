@@ -1,0 +1,46 @@
+{
+  "courses": 84,
+  "categories": [
+    "Gestión de Activos",
+    "Sostenibilidad",
+    "Gestión del Riesgo",
+    "Regulatorio",
+    "Interventoría",
+    "SST",
+    "Seguridad Vial",
+    "Seguridad de la información",
+    "Trabajo altura (Para centro América)"
+  ],
+  "fields": {
+    "precio": 84,
+    "fechas_inicio": 30,
+    "requisitos": 0,
+    "modalidades": 41,
+    "duracion_horas": 84
+  },
+  "examples": [
+    {
+      "message": "¿Cuánto cuesta Trabajo Seguro en Alturas?",
+      "status": 200,
+      "respuesta": "¡Claro! Sobre Trabajo Seguro en Alturas: Su precio es 1.900.000 COP (antes de IVA). ¿Quieres que te ayude con algún otro dato?",
+      "responseLength": 126
+    },
+    {
+      "message": "¿Hay descuentos para Trabajo Seguro en Alturas?",
+      "status": 200,
+      "respuesta": "¡Claro! Sobre Trabajo Seguro en Alturas: Su precio es 1.900.000 COP (antes de IVA). La modalidad registrada es no especificada en el catálogo. Sobre los requisitos, el catálogo indica no especificados en el catálogo. La duración es 32 horas. ¿Quieres que te ayude con algún otro dato?",
+      "responseLength": 284
+    },
+    {
+      "message": "Quiero inscribirme",
+      "status": 503,
+      "error": "El asistente todavía no está configurado. Falta la clave de Gemini en el servidor."
+    },
+    {
+      "message": "Cursos de Gestión de Activos",
+      "status": 200,
+      "respuesta": "¡Claro! Estos son los cursos de Gestión de Activos:\n- Diplomado en gestión de activos\n- Toma de Decisiones en Gestión de Activos basada en Costo, Riesgo y Desempeño (CRD)\n- Optimización de Planes de Mantenimiento (PMO) bajo Enfoque de Confiabilidad\n- Análisis de Criticidad de Activos para la Gestión del Mantenimiento – Enfoque NORSOK Z-008\n- Gestión de la Salud de Activos y Vida Remanente bajo Monitoreo Basado en Condición (CBM) – ISO 17359\n- Formulación y Evaluación de Casos de Negocio en Gestión de Activos\n- Ingeniería de Confiabilidad Aplicada a la Gestión de Activos\n- Análisis de Causa Raíz (RCA) para la Gestión de Fallas – Enfoque IEC 62740\n- Manejo del cambio: Gestión del Cambio Organizacional en Sistemas de Gestión de Activos\n- De la Estrategia a la Operación: Implementación del PEGA en Planes Tácticos y Operativos. (Derivación del PEGA)\n- Marco Regulatorio y Normativo de los Sistemas de Gestión de Activos\n- Alineación de las Funciones Financieras y No Financieras en la Gestión de Activos – Enfoque ISO 55001 (Gestión del Desempeño de Activos (KPIs & ISO 55001)\n- Taxonomía: Estandarización de Datos de Confiabilidad y Mantenimiento – Aplicación de ISO 14224\n- Sistemas de Información para la Gestión de Activos: CMMS, EAM y Analítica de Datos. (Gestión de Información y Datos de Activos)\n- Formación en adquisición y cadena de suministro de activos.\n- Contexto Organizacional y Partes Interesadas\n- Liderazgo en Gestión de Activos\n- Gestión de Riesgos y Oportunidades en Activos\n- Planificación Estratégica de Activos (SAMP y Planes de Activos)\n- Desarrollo de Competencias en Gestión de Activos\n- Cultura Organizacional y Sensibilización en Activos\n- Mejora Continua y Optimización del Sistema de Activos\n- Medición de Madurez en Gestión de Activos – IAM\n¿Cuál te llama la atención? Con gusto te cuento sobre precio, duración, modalidad o fechas.",
+      "responseLength": 1870
+    }
+  ]
+}

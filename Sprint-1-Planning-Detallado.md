@@ -1,3 +1,5 @@
+> **Referencia histórica.** Se conserva esta planificación y sus estimaciones. El estado al 4 de noviembre de 2026, el catálogo ampliado y las decisiones pendientes están en el [backlog actualizado](Backlog-actualizado).
+
 # Sprint 1 Planning — Detalle completo
 ## Asistente IA Comercial y Académico — TRAINING Corporation
 

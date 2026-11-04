@@ -1,0 +1,8 @@
+
+> asistente-ia-training@1.0.0 website:typecheck
+> npm --prefix training-main run typecheck
+
+
+> typecheck
+> nuxt typecheck
+
