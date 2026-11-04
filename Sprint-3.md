@@ -178,4 +178,48 @@ Los 4 participantes completaron las 5 tareas sin ayuda, con tiempos bajos (media
 
 # 9. Despliegue de la Aplicación
 
+## Resumen
+| Aspecto | Detalle |
+|---|---|
+| URL de la aplicación | http://54.91.181.234 |
+| Nube pública | Amazon Web Services (AWS), máquina virtual EC2 t3.micro, región [región] |
+| Sistema operativo | Ubuntu 26.04 |
+| Tipo de despliegue | Manual |
+| Servidor web | Nginx (proxy inverso) |
+| Código | Clonado con `git clone`; commit desplegado: [hash] |
+| Fecha | [dd/mm/2026] |
+
+## Procedimiento de despliegue
+1. Crear la instancia EC2 (t3.micro, Ubuntu 26.04) con un Security Group que permita SSH (22) y HTTP (80).
+2. Conectarse por SSH e instalar Node.js, npm, Git y Nginx.
+3. Clonar el repositorio: `git clone [URL del repositorio]`
+4. Instalar dependencias y construir: `[comandos]`
+5. Configurar las variables de entorno, incluyendo `ALLOWED_ORIGINS=http://54.91.181.234` y la clave de Gemini (fuera del repositorio).
+6. Iniciar el backend del widget: `npm start`
+7. Iniciar la página web: `NITRO_HOST=127.0.0.1 PORT=3000 node .output/server/index.mjs`
+8. Configurar Nginx: `[archivo y contenido relevante]`; validar con `sudo nginx -t` y recargar con `sudo systemctl reload nginx`.
+9. Verificar el acceso desde internet (sección 4).
+
+## Seguridad y resiliencia (despliegue manual)
+- Security Group con solo dos puertos abiertos: SSH (22) y HTTP (80).
+- La página web escucha solo en 127.0.0.1:3000 y se expone únicamente a través de Nginx.
+- CORS restringido a `ALLOWED_ORIGINS`.
+- Cuota de 30 preguntas por minuto por IP.
+- Claves de API fuera del repositorio.
+- Reversión: `git checkout [commit anterior]`, reconstruir y reiniciar los procesos.
+- [Reinicio de procesos tras un fallo: describir cómo, p. ej. PM2 o systemd, o declarar que es manual.]
+- Limitaciones: sin HTTPS ni dominio propio; instancia única.
+
+## Accesibilidad
+| Prueba | Resultado |
+|---|---|
+| Abrir http://54.91.181.234 desde una red externa | [ ] |
+| Consulta por el chat desde la URL pública | [ ] |
+
+## Evidencias
+<img width="1917" height="930" alt="image" src="https://github.com/user-attachments/assets/c61fe5eb-f737-4249-a330-d2a055ac7eab" />
+<img width="1917" height="925" alt="image" src="https://github.com/user-attachments/assets/e8cb4b8d-4dc4-48f5-a9d2-a981274aa9d5" />
+<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/28672bba-ea39-405d-8633-565b859ed6cb" />
+
+
 # 10.Desarrollo Producto Final
